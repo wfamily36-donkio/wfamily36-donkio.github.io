@@ -1245,9 +1245,17 @@
     </div>
     <div class="hero-body">
       <span class="hero-kicker">바삭바삭 맛있는 푸드트럭</span>
-      <h1>돈키오돈까스</h1>
-      <div id="todayMarketBadge" style="display:inline-flex;align-items:center;gap:6px;margin:8px 0 6px;padding:6px 13px;border-radius:999px;background:linear-gradient(135deg,#fff3d6 0%,#ffe4a8 100%);border:1.5px solid #e6b85c;color:#78350f;font-size:13.5px;font-weight:800;letter-spacing:-0.01em;box-shadow:0 3px 10px rgba(217,119,6,0.12);">📅 금일 날짜 불러오는 중…</div>
-      <p>방금 튀겨낸 바삭한 돈가스를 기다림 없이 미리 예약해 보세요!</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;">
+        <h1 style="margin:0;">돈키오돈까스</h1>
+        <div id="todayMarketBadge" style="transform:rotate(-5deg);text-align:center;line-height:1.05;flex-shrink:0;padding-right:4px;user-select:none;">
+          <div id="marketDateTop" style="font-size:13.5px;font-weight:800;color:#c2410c;letter-spacing:0.02em;">1월 1일</div>
+          <div id="marketDayBig" style="font-family:'Jua','Black Han Sans',sans-serif;font-size:29px;font-weight:900;color:#ea580c;text-shadow:2px 2px 0 #fff3c4, 0 3px 10px rgba(217,93,22,0.22);letter-spacing:-0.02em;">금요장!</div>
+          <svg viewBox="0 0 96 10" width="84" height="9" style="display:block;margin:1px auto 0;" aria-hidden="true">
+            <path d="M2 7 C22 1, 44 9, 64 4 C76 1, 86 5, 94 3" fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <p style="margin-top:8px;">방금 튀겨낸 바삭한 돈가스를 기다림 없이 미리 예약해 보세요!</p>
     </div>
   </header>
 
@@ -1810,16 +1818,15 @@
     startPolling();
   }
 
-  // Render live Korea date + market day badge (예: 금일 1월 1일 금요장)
-  const marketBadge = document.getElementById("todayMarketBadge");
-  if (marketBadge) {
+  // Render live Korea date + lively handwritten market day lettering (예: 1월 1일 / 금요장!)
+  const marketDateTop = document.getElementById("marketDateTop");
+  const marketDayBig = document.getElementById("marketDayBig");
+  if (marketDateTop && marketDayBig) {
     const now = new Date();
     const kst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
-    const days = ["일요장", "월요장", "화요장", "수요장", "목요장", "금요장", "토요장"];
-    const m = kst.getMonth() + 1;
-    const d = kst.getDate();
-    const dayLabel = days[kst.getDay()];
-    marketBadge.textContent = `📅 금일 ${m}월 ${d}일 · ${dayLabel}`;
+    const days = ["일요장!", "월요장!", "화요장!", "수요장!", "목요장!", "금요장!", "토요장!"];
+    marketDateTop.textContent = `${kst.getMonth() + 1}월 ${kst.getDate()}일`;
+    marketDayBig.textContent = days[kst.getDay()];
   }
 
   // Tap any menu card on the menu board to open reservation popup pre-filled!
