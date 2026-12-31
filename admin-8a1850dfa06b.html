@@ -254,6 +254,7 @@
     <button type="button" class="chip" data-filter="approved">주문 확정</button>
     <button type="button" class="chip" data-filter="rejected">거절·품절</button>
     <button type="button" class="chip" data-filter="all">전체 글</button>
+    <button type="button" class="chip" id="btnDeleteAll" style="margin-left:auto;background:#fef2f2;color:#b91c1c;border-color:#fecaca;">🗑 전체 삭제</button>
   </div>
 
   <section class="list" id="list"></section>
@@ -404,14 +405,51 @@ function render() {
             <button type="button" class="btn btn-reject" data-status="rejected" data-sms="1">❌ 거절·품절</button>
             <button type="button" class="btn btn-reject" style="background:#fff7ed;color:#c2410c;border-color:#fdba74;" data-status="rejected_full" data-sms="1">📞 예약 마감(문자)</button>
             <button type="button" class="btn btn-reset" data-status="pending">대기</button>
+            <button type="button" class="btn btn-reject" style="background:#fef2f2;color:#991b1b;border-color:#fca5a5;" data-action="delete">🗑 삭제</button>
           </div>
-        ` : ""}
+        ` : `<div class="actions"><button type="button" class="btn btn-reject" style="background:#fef2f2;color:#991b1b;border-color:#fca5a5;" data-action="delete">🗑 삭제</button></div>`}
       </article>
     `;
   }).join("");
 }
 
 document.getElementById("list").addEventListener("click", async (e) => {
+  const delBtn = e.target.closest("button[data-action='delete']");
+  if (delBtn) {
+    const card = delBtn.closest(".card");
+    if (!card) return;
+    if (delBtn.dataset.armed !== "1") {
+      delBtn.dataset.armed = "1";
+      delBtn.textContent = "삭제 확인?";
+      delBtn.style.background = "#dc2626";
+      delBtn.style.color = "#ffffff";
+      clearTimeout(delBtn._t);
+      delBtn._t = setTimeout(() => {
+        delBtn.dataset.armed = "";
+        delBtn.textContent = "🗑 삭제";
+        delBtn.style.background = "#fef2f2";
+        delBtn.style.color = "#991b1b";
+      }, 4000);
+      return;
+    }
+    const id = card.dataset.id;
+    delBtn.disabled = true;
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${encodeURIComponent(id)}`, {
+        method: "DELETE",
+        headers: sbHeaders()
+      });
+      if (!res.ok) throw new Error("delete failed");
+      rows = rows.filter(x => String(x.id) !== String(id));
+      render();
+      showToast("선택한 항목을 삭제했어요 🗑", "ok");
+    } catch {
+      showToast("삭제에 실패했어요. 다시 눌러 주세요.", "err");
+      delBtn.disabled = false;
+    }
+    return;
+  }
+
   const btn = e.target.closest("button[data-status]");
   if (!btn) return;
   const card = btn.closest(".card");
@@ -457,6 +495,55 @@ document.querySelectorAll("[data-filter]").forEach(el => {
   el.addEventListener("click", () => setFilter(el.dataset.filter));
 });
 document.getElementById("btnRefresh").addEventListener("click", () => load(false));
+
+const btnDeleteAll = document.getElementById("btnDeleteAll");
+btnDeleteAll.addEventListener("click", async () => {
+  const orders = rows.filter(r => (r.color || "order") === "order");
+  let list = rows;
+  if (filter === "pending") list = orders.filter(r => (r.status || "pending") === "pending");
+  else if (filter === "approved") list = orders.filter(r => r.status === "approved");
+  else if (filter === "rejected") list = orders.filter(r => isRejected(r.status));
+  if (!list.length) {
+    showToast("삭제할 항목이 없어요.", "err");
+    return;
+  }
+  if (btnDeleteAll.dataset.armed !== "1") {
+    btnDeleteAll.dataset.armed = "1";
+    btnDeleteAll.textContent = `${list.length}건 정말 삭제?`;
+    btnDeleteAll.style.background = "#dc2626";
+    btnDeleteAll.style.color = "#ffffff";
+    clearTimeout(btnDeleteAll._t);
+    btnDeleteAll._t = setTimeout(() => {
+      btnDeleteAll.dataset.armed = "";
+      btnDeleteAll.textContent = "🗑 전체 삭제";
+      btnDeleteAll.style.background = "#fef2f2";
+      btnDeleteAll.style.color = "#b91c1c";
+    }, 4500);
+    return;
+  }
+  clearTimeout(btnDeleteAll._t);
+  btnDeleteAll.dataset.armed = "";
+  btnDeleteAll.disabled = true;
+  const ids = list.map(x => x.id);
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=in.(${ids.map(encodeURIComponent).join(",")})`, {
+      method: "DELETE",
+      headers: sbHeaders()
+    });
+    if (!res.ok) throw new Error("bulk delete failed");
+    const idSet = new Set(ids.map(String));
+    rows = rows.filter(x => !idSet.has(String(x.id)));
+    render();
+    showToast(`${ids.length}건을 전체 삭제했어요 🗑`, "ok");
+  } catch {
+    showToast("전체 삭제에 실패했어요. 다시 눌러 주세요.", "err");
+  } finally {
+    btnDeleteAll.disabled = false;
+    btnDeleteAll.textContent = "🗑 전체 삭제";
+    btnDeleteAll.style.background = "#fef2f2";
+    btnDeleteAll.style.color = "#b91c1c";
+  }
+});
 
 load(false);
 setInterval(() => { if (!document.hidden) load(true); }, 5000);
