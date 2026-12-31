@@ -268,10 +268,16 @@ const TABLE_NAME = "tonkatsu_notes";
 
 const CAT_LABEL = { order: "시간 예약", review: "맛 후기", cheer: "응원" };
 const ST_LABEL = {
-  pending:  { text: "⏳ 승인 대기 중", cls: "status-pending" },
-  approved: { text: "✅ 주문 확정!",   cls: "status-approved" },
-  rejected: { text: "❌ 거절·품절",    cls: "status-rejected" }
+  pending:       { text: "⏳ 승인 대기 중",              cls: "status-pending" },
+  approved:      { text: "✅ 주문 확정!",                cls: "status-approved" },
+  rejected:      { text: "❌ 거절·품절",                 cls: "status-rejected" },
+  rejected_full: { text: "📞 예약 마감 (전화 주문 안내)", cls: "status-rejected" }
 };
+function isRejected(s) { return s === "rejected" || s === "rejected_full"; }
+function extractPhone(r) {
+  const m = String((r.body || "") + " " + (r.author || "")).match(/01[016789][-\s]?\d{3,4}[-\s]?\d{4}/);
+  return m ? m[0].replace(/\s+/g, "-") : "";
+}
 
 let rows = [];
 let filter = "pending";
@@ -340,7 +346,7 @@ function render() {
   const orders = rows.filter(r => (r.color || "order") === "order");
   const cP = orders.filter(r => (r.status || "pending") === "pending").length;
   const cA = orders.filter(r => r.status === "approved").length;
-  const cR = orders.filter(r => r.status === "rejected").length;
+  const cR = orders.filter(r => isRejected(r.status)).length;
   document.getElementById("cntP").textContent = cP;
   document.getElementById("cntA").textContent = cA;
   document.getElementById("cntR").textContent = cR;
@@ -348,7 +354,7 @@ function render() {
   let list = rows;
   if (filter === "pending") list = orders.filter(r => (r.status || "pending") === "pending");
   else if (filter === "approved") list = orders.filter(r => r.status === "approved");
-  else if (filter === "rejected") list = orders.filter(r => r.status === "rejected");
+  else if (filter === "rejected") list = orders.filter(r => isRejected(r.status));
 
   const el = document.getElementById("list");
   if (!list.length) {
@@ -359,6 +365,8 @@ function render() {
   el.innerHTML = list.map(r => {
     const isOrder = (r.color || "order") === "order";
     const st = ST_LABEL[r.status] || ST_LABEL.pending;
+    const phone = extractPhone(r);
+    const telHref = phone ? `tel:${phone.replace(/[^0-9]/g, "")}` : "";
     return `
       <article class="card ${isOrder && (r.status || "pending") === "pending" ? "pending" : ""}" data-id="${escapeHtml(r.id)}">
         <div class="card-head">
@@ -370,10 +378,12 @@ function render() {
         </div>
         ${isOrder ? `<span class="status-line ${st.cls}">${st.text}</span>` : ""}
         <div class="body">${escapeHtml(r.body)}</div>
+        ${phone ? `<div style="margin:6px 0 8px;"><a href="${escapeHtml(telHref)}" style="display:inline-flex;align-items:center;gap:5px;background:#eef6ff;color:#1d4ed8;text-decoration:none;font-size:13px;font-weight:800;padding:6px 11px;border-radius:9px;border:1px solid #bfdbfe;">📞 ${escapeHtml(phone)} 전화 걸기</a></div>` : ""}
         ${isOrder ? `
-          <div class="actions">
+          <div class="actions" style="flex-wrap:wrap;">
             <button type="button" class="btn btn-approve" data-status="approved">✅ 승인</button>
             <button type="button" class="btn btn-reject" data-status="rejected">❌ 거절·품절</button>
+            <button type="button" class="btn btn-reject" style="background:#fff7ed;color:#c2410c;border-color:#fdba74;" data-status="rejected_full">📞 예약 마감(전화 안내)</button>
             <button type="button" class="btn btn-reset" data-status="pending">대기</button>
           </div>
         ` : ""}
@@ -403,6 +413,7 @@ document.getElementById("list").addEventListener("click", async (e) => {
     render();
     showToast(
       nextStatus === "approved" ? "주문 확정 처리했어요! 손님 화면에도 바로 바뀌어요 ✅" :
+      nextStatus === "rejected_full" ? "예약 마감(전화 주문 안내) 멘트로 전달했어요! 📞" :
       nextStatus === "rejected" ? "거절·품절 처리했어요." :
       "승인 대기로 되돌렸어요.",
       "ok"
