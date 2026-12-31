@@ -7,7 +7,7 @@
 <meta name="description" content="바삭바삭 맛있는 돈키오돈까스 푸드트럭! 단품·세트 메뉴 확인 및 시간 예약 주문·후기 게시판">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Pretendard:wght@400;500;600;700;800&family=Yeon+Sung&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #fffaf0;
@@ -1235,6 +1235,18 @@
     border-radius: 12px;
     cursor: pointer;
   }
+  @keyframes dotPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.35); opacity: 0.55; }
+  }
+  .market-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #dc2626;
+    display: inline-block;
+    animation: dotPulse 1.8s ease-in-out infinite;
+  }
 </style>
 </head>
 <body>
@@ -1245,13 +1257,17 @@
     </div>
     <div class="hero-body">
       <span class="hero-kicker">바삭바삭 맛있는 푸드트럭</span>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;">
-        <h1 style="margin:0;">돈키오돈까스</h1>
-        <div id="todayMarketBadge" style="transform:rotate(-5deg);text-align:center;line-height:1.05;flex-shrink:0;padding-right:4px;user-select:none;">
-          <div id="marketDateTop" style="font-size:13.5px;font-weight:800;color:#c2410c;letter-spacing:0.02em;">1월 1일</div>
-          <div id="marketDayBig" style="font-family:'Jua','Black Han Sans',sans-serif;font-size:29px;font-weight:900;color:#ea580c;text-shadow:2px 2px 0 #fff3c4, 0 3px 10px rgba(217,93,22,0.22);letter-spacing:-0.02em;">금요장!</div>
-          <svg viewBox="0 0 96 10" width="84" height="9" style="display:block;margin:1px auto 0;" aria-hidden="true">
-            <path d="M2 7 C22 1, 44 9, 64 4 C76 1, 86 5, 94 3" fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round"/>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap;">
+        <h1 style="margin:0;line-height:1.15;">돈키오돈까스</h1>
+        <div id="todayMarketBadge" style="transform:rotate(-4deg);text-align:right;line-height:0.95;flex-shrink:0;padding:2px 4px 0 0;user-select:none;">
+          <div style="display:inline-flex;align-items:center;gap:5px;justify-content:flex-end;margin-bottom:2px;">
+            <span class="market-live-dot"></span>
+            <span id="marketDateTop" style="font-size:13.5px;font-weight:800;color:#475569;letter-spacing:0.06em;">1.1</span>
+          </div>
+          <div id="marketDayBig" style="font-family:'Yeon Sung',serif;font-size:46px;font-weight:400;color:#111827;letter-spacing:-0.01em;text-shadow:0 4px 12px rgba(17,24,39,0.10);">금요<span style="color:#dc2626;">장</span></div>
+          <svg viewBox="0 0 132 14" width="118" height="12" style="display:block;margin:-2px 0 0 auto;" aria-hidden="true">
+            <path d="M4 9 C38 2, 86 2, 128 7" fill="none" stroke="#dc2626" stroke-width="3.6" stroke-linecap="round"/>
+            <circle cx="126" cy="10.5" r="2.1" fill="#111827"/>
           </svg>
         </div>
       </div>
@@ -1818,15 +1834,15 @@
     startPolling();
   }
 
-  // Render live Korea date + lively handwritten market day lettering (예: 1월 1일 / 금요장!)
+  // Render live Korea date + editorial brush-calligraphy market day lettering (예: 1.1 / 금요장)
   const marketDateTop = document.getElementById("marketDateTop");
   const marketDayBig = document.getElementById("marketDayBig");
   if (marketDateTop && marketDayBig) {
     const now = new Date();
     const kst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
-    const days = ["일요장!", "월요장!", "화요장!", "수요장!", "목요장!", "금요장!", "토요장!"];
-    marketDateTop.textContent = `${kst.getMonth() + 1}월 ${kst.getDate()}일`;
-    marketDayBig.textContent = days[kst.getDay()];
+    const prefixes = ["일요", "월요", "화요", "수요", "목요", "금요", "토요"];
+    marketDateTop.textContent = `${kst.getMonth() + 1}.${kst.getDate()}`;
+    marketDayBig.innerHTML = `${prefixes[kst.getDay()]}<span style="color:#dc2626;">장</span>`;
   }
 
   // Tap any menu card on the menu board to open reservation popup pre-filled!
