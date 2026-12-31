@@ -1559,13 +1559,27 @@
     errBox.textContent = "";
     errBox.classList.remove("show");
   }
+  function getKstDateKey() {
+    const now = new Date();
+    const kst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+    return `${kst.getFullYear()}-${String(kst.getMonth() + 1).padStart(2, "0")}-${String(kst.getDate()).padStart(2, "0")}`;
+  }
   function saveLast(obj) {
-    try { localStorage.setItem(LAST_KEY, JSON.stringify(obj)); } catch (_) {}
+    try {
+      if (obj && !obj.dateKey) obj.dateKey = getKstDateKey();
+      localStorage.setItem(LAST_KEY, JSON.stringify(obj));
+    } catch (_) {}
   }
   function loadLast() {
     try {
       const r = localStorage.getItem(LAST_KEY);
-      return r ? JSON.parse(r) : null;
+      if (!r) return null;
+      const obj = JSON.parse(r);
+      if (!obj || obj.dateKey !== getKstDateKey()) {
+        localStorage.removeItem(LAST_KEY);
+        return null;
+      }
+      return obj;
     } catch (_) { return null; }
   }
   function renderStatus(status, fromPoll) {
@@ -1771,7 +1785,8 @@
         last4,
         time,
         menu,
-        status: "pending"
+        status: "pending",
+        dateKey: getKstDateKey()
       };
       saveLast(currentRes);
       await notifyOwner(displayPhone, time, menu);
