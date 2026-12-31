@@ -1528,19 +1528,33 @@
     pollTimer = setInterval(checkStatus, 8000);
   }
   async function notifyOwner(last4, time, menu) {
+    const payload = JSON.stringify({
+      topic: NTFY_TOPIC,
+      title: "돈키오돈까스 새 예약 도착!",
+      message: `[${time}] 손님(${last4}) · ${menu}`,
+      priority: 5,
+      click: ADMIN_URL
+    });
     try {
-      await fetch("https://ntfy.sh", {
+      const r = await fetch("https://ntfy.sh", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          topic: NTFY_TOPIC,
-          title: "돈키오돈까스 새 예약 도착!",
-          message: `[${time}] 손님(${last4}) · ${menu}`,
-          priority: 5,
-          click: ADMIN_URL
-        })
+        body: payload,
+        keepalive: true
       });
+      if (r.ok) return true;
     } catch (_) {}
+    try {
+      await fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
+        method: "POST",
+        mode: "no-cors",
+        body: `[돈키오 새 예약] ${time} · 손님(${last4}) · ${menu}`,
+        keepalive: true
+      });
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   openTop.addEventListener("click", () => openModal("form"));
@@ -1624,7 +1638,7 @@
         status: "pending"
       };
       saveLast(currentRes);
-      notifyOwner(last4, time, menu);
+      await notifyOwner(last4, time, menu);
       form.reset();
       document.querySelectorAll("#resTimeChips .res-chip").forEach((b) => b.classList.remove("active"));
       showStatusMode();
