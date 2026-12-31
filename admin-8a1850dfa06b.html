@@ -278,6 +278,21 @@ function extractPhone(r) {
   const m = String((r.body || "") + " " + (r.author || "")).match(/01[016789][-\s]?\d{3,4}[-\s]?\d{4}/);
   return m ? m[0].replace(/\s+/g, "-") : "";
 }
+function buildSmsUrl(phone, status, bodyText) {
+  const digits = String(phone || "").replace(/[^0-9]/g, "");
+  if (!digits) return "";
+  const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "&" : "?";
+  const detail = String(bodyText || "").replace(/^\[예약(?:표)?\s*/i, "").replace(/\|[^]]+\]\s*/g, " ").replace(/\]\s*/g, " ").trim();
+  let msg = "";
+  if (status === "approved") {
+    msg = `[돈키오돈까스] 예약이 확정되었습니다!${detail ? "\n주문: " + detail : ""}\n감사합니다 😊`;
+  } else if (status === "rejected_full") {
+    msg = `[돈키오돈까스] 예약이 이미 찼습니다. 전화 주문 부탁드립니다.\n전화: 010-2825-7793`;
+  } else if (status === "rejected") {
+    msg = `[돈키오돈까스] 죄송합니다. 해당 시간·메뉴는 예약이 어렵습니다.\n문의: 010-2825-7793`;
+  }
+  return `sms:${digits}${sep}body=${encodeURIComponent(msg)}`;
+}
 
 let rows = [];
 let filter = "pending";
@@ -378,12 +393,16 @@ function render() {
         </div>
         ${isOrder ? `<span class="status-line ${st.cls}">${st.text}</span>` : ""}
         <div class="body">${escapeHtml(r.body)}</div>
-        ${phone ? `<div style="margin:6px 0 8px;"><a href="${escapeHtml(telHref)}" style="display:inline-flex;align-items:center;gap:5px;background:#eef6ff;color:#1d4ed8;text-decoration:none;font-size:13px;font-weight:800;padding:6px 11px;border-radius:9px;border:1px solid #bfdbfe;">📞 ${escapeHtml(phone)} 전화 걸기</a></div>` : ""}
+        ${phone ? `<div style="margin:6px 0 8px;display:flex;gap:6px;flex-wrap:wrap;">
+          <a href="${escapeHtml(telHref)}" style="display:inline-flex;align-items:center;gap:5px;background:#eef6ff;color:#1d4ed8;text-decoration:none;font-size:13px;font-weight:800;padding:6px 11px;border-radius:9px;border:1px solid #bfdbfe;">📞 ${escapeHtml(phone)} 전화</a>
+          <a href="${escapeHtml(buildSmsUrl(phone, (r.status === "approved" || isRejected(r.status)) ? r.status : "approved", r.body))}" style="display:inline-flex;align-items:center;gap:5px;background:#f0fdf4;color:#15803d;text-decoration:none;font-size:13px;font-weight:800;padding:6px 11px;border-radius:9px;border:1px solid #bbf7d0;">💬 ${r.status === "rejected_full" ? "마감 안내 문자" : r.status === "rejected" ? "거절 안내 문자" : "확정 문자"}</a>
+        </div>` : ""}
         ${isOrder ? `
           <div class="actions" style="flex-wrap:wrap;">
-            <button type="button" class="btn btn-approve" data-status="approved">✅ 승인</button>
-            <button type="button" class="btn btn-reject" data-status="rejected">❌ 거절·품절</button>
-            <button type="button" class="btn btn-reject" style="background:#fff7ed;color:#c2410c;border-color:#fdba74;" data-status="rejected_full">📞 예약 마감(전화 안내)</button>
+            <button type="button" class="btn btn-approve" data-status="approved" data-sms="1">✅ 승인+문자</button>
+            <button type="button" class="btn btn-approve" style="background:#f0fdf4;color:#15803d;border:1px solid #86efac;" data-status="approved">승인만</button>
+            <button type="button" class="btn btn-reject" data-status="rejected" data-sms="1">❌ 거절·품절</button>
+            <button type="button" class="btn btn-reject" style="background:#fff7ed;color:#c2410c;border-color:#fdba74;" data-status="rejected_full" data-sms="1">📞 예약 마감(문자)</button>
             <button type="button" class="btn btn-reset" data-status="pending">대기</button>
           </div>
         ` : ""}
@@ -399,6 +418,7 @@ document.getElementById("list").addEventListener("click", async (e) => {
   if (!card) return;
   const id = card.dataset.id;
   const nextStatus = btn.dataset.status;
+  const openSms = btn.dataset.sms === "1";
 
   card.querySelectorAll("button").forEach(b => b.disabled = true);
   try {
@@ -418,6 +438,15 @@ document.getElementById("list").addEventListener("click", async (e) => {
       "승인 대기로 되돌렸어요.",
       "ok"
     );
+    if (openSms && target) {
+      const phone = extractPhone(target);
+      if (phone) {
+        const smsUrl = buildSmsUrl(phone, nextStatus, target.body);
+        if (smsUrl) {
+          setTimeout(() => { window.location.href = smsUrl; }, 180);
+        }
+      }
+    }
   } catch {
     showToast("변경에 실패했어요. 다시 눌러 주세요.", "err");
     card.querySelectorAll("button").forEach(b => b.disabled = false);
