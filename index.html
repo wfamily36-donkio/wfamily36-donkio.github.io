@@ -1608,6 +1608,13 @@
   }
   function renderStatus(status, fromPoll) {
     if (!currentRes) return;
+    if (status === "deleted") {
+      try { localStorage.removeItem(LAST_KEY); } catch (_) {}
+      currentRes = null;
+      if (lastPill) lastPill.classList.remove("show");
+      showFormMode();
+      return;
+    }
     const prev = currentRes.status;
     currentRes.status = status;
     saveLast(currentRes);

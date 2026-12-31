@@ -340,7 +340,8 @@ async function load(silent = false) {
       }
       return;
     }
-    rows = await res.json();
+    const loaded = await res.json();
+    rows = Array.isArray(loaded) ? loaded.filter(r => r && r.status !== "deleted") : [];
     const now = new Date();
     document.getElementById("lastCheck").textContent =
       `5초마다 자동 갱신 · ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}:${String(now.getSeconds()).padStart(2,"0")}`;
@@ -435,11 +436,25 @@ document.getElementById("list").addEventListener("click", async (e) => {
     const id = card.dataset.id;
     delBtn.disabled = true;
     try {
+      let okDeleted = false;
       const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${encodeURIComponent(id)}`, {
         method: "DELETE",
-        headers: sbHeaders()
+        headers: sbHeaders({ "Prefer": "return=representation" })
       });
-      if (!res.ok) throw new Error("delete failed");
+      if (res.ok) {
+        const deleted = await res.json().catch(() => []);
+        if (Array.isArray(deleted) && deleted.length > 0) okDeleted = true;
+      }
+      if (!okDeleted) {
+        const pRes = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${encodeURIComponent(id)}`, {
+          method: "PATCH",
+          headers: sbHeaders({ "Prefer": "return=representation" }),
+          body: JSON.stringify({ status: "deleted" })
+        });
+        if (!pRes.ok) throw new Error("soft delete failed");
+        const patched = await pRes.json().catch(() => []);
+        if (!Array.isArray(patched) || patched.length === 0) throw new Error("no rows updated");
+      }
       rows = rows.filter(x => String(x.id) !== String(id));
       render();
       showToast("선택한 항목을 삭제했어요 🗑", "ok");
@@ -526,15 +541,30 @@ btnDeleteAll.addEventListener("click", async () => {
   btnDeleteAll.disabled = true;
   const ids = list.map(x => x.id);
   try {
+    const deletedIds = new Set();
     const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=in.(${ids.map(encodeURIComponent).join(",")})`, {
       method: "DELETE",
-      headers: sbHeaders()
+      headers: sbHeaders({ "Prefer": "return=representation" })
     });
-    if (!res.ok) throw new Error("bulk delete failed");
-    const idSet = new Set(ids.map(String));
-    rows = rows.filter(x => !idSet.has(String(x.id)));
+    if (res.ok) {
+      const deleted = await res.json().catch(() => []);
+      if (Array.isArray(deleted)) deleted.forEach(d => { if (d && d.id != null) deletedIds.add(String(d.id)); });
+    }
+    const remainingIds = ids.filter(id => !deletedIds.has(String(id)));
+    if (remainingIds.length > 0) {
+      const pRes = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=in.(${remainingIds.map(encodeURIComponent).join(",")})`, {
+        method: "PATCH",
+        headers: sbHeaders({ "Prefer": "return=representation" }),
+        body: JSON.stringify({ status: "deleted" })
+      });
+      if (!pRes.ok) throw new Error("bulk soft delete failed");
+      const patched = await pRes.json().catch(() => []);
+      if (Array.isArray(patched)) patched.forEach(d => { if (d && d.id != null) deletedIds.add(String(d.id)); });
+    }
+    if (deletedIds.size === 0) throw new Error("no rows deleted");
+    rows = rows.filter(x => !deletedIds.has(String(x.id)));
     render();
-    showToast(`${ids.length}건을 전체 삭제했어요 🗑`, "ok");
+    showToast(`${deletedIds.size}건을 전체 삭제했어요 🗑`, "ok");
   } catch {
     showToast("전체 삭제에 실패했어요. 다시 눌러 주세요.", "err");
   } finally {
