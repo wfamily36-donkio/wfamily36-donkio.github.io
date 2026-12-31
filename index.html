@@ -1201,6 +1201,18 @@
     100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
   }
   .res-flash { animation: resPopGlow 0.7s ease 2; }
+  #menuSection .price-chip,
+  #menuSection .set-item,
+  #menuSection .side-item {
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.12s ease;
+  }
+  #menuSection .price-chip:active,
+  #menuSection .set-item:active,
+  #menuSection .side-item:active {
+    transform: scale(0.97);
+    box-shadow: 0 0 0 2px rgba(217, 93, 22, 0.35);
+  }
   .res-summary-box {
     background: #fff7e8;
     border: 1px solid #eedcb9;
@@ -1245,6 +1257,7 @@
   <section class="card" id="menuSection" aria-label="메뉴판">
     <div class="card-head">
       <h2 class="card-title">🍖 돈키오돈까스 메뉴판</h2>
+      <span style="font-size:12px;font-weight:700;color:#d95d16;">메뉴 누르면 바로 예약!</span>
     </div>
 
     <div class="menu-panel">
@@ -1785,6 +1798,39 @@
     currentRes = saved;
     renderStatus(saved.status || "pending");
     startPolling();
+  }
+
+  // Tap any menu card on the menu board to open reservation popup pre-filled!
+  const menuSection = document.getElementById("menuSection");
+  if (menuSection) {
+    menuSection.addEventListener("click", (e) => {
+      let label = "";
+      const chip = e.target.closest(".price-chip");
+      if (chip) {
+        const single = chip.closest(".single-item");
+        const nameEl = single && single.querySelector(".single-name");
+        const qtyEl = chip.querySelector(".qty-dot");
+        const name = nameEl ? nameEl.textContent.replace(/\s+/g, " ").trim() : "";
+        const qty = qtyEl ? qtyEl.textContent.replace(/\s+/g, " ").trim() : "";
+        label = (name + (qty ? " " + qty : "")).trim();
+      } else {
+        const card = e.target.closest(".set-item, .side-item, .single-item");
+        if (!card) return;
+        const raw = card.textContent.replace(/\s+/g, " ").trim();
+        const mSide = raw.match(/([ABC]\s*세트)/i);
+        const mSet = raw.match(/(세트\s*[1-6]|[1-6]\s*세트)/);
+        if (mSide) label = mSide[1].replace(/\s+/g, "") + " 1개";
+        else if (mSet) label = mSet[1].replace(/\s+/g, "") + " 1개";
+        else {
+          const titleEl = card.querySelector(".single-name, .set-name, .side-name, strong");
+          label = (titleEl ? titleEl.textContent : raw.slice(0, 12)).replace(/\s+/g, " ").trim() + " 1개";
+        }
+      }
+      if (!label) return;
+      openModal("form");
+      menuInput.value = label;
+      setTimeout(() => phoneInput.focus(), 120);
+    });
   }
 })();
 </script>
