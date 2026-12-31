@@ -1247,12 +1247,17 @@
       <span class="hero-kicker">바삭바삭 맛있는 푸드트럭</span>
       <h1>돈키오돈까스</h1>
       <p>방금 튀겨낸 바삭한 돈가스를 기다림 없이 미리 예약해 보세요!</p>
-      <div class="hero-actions" style="margin-top:14px;display:flex;flex-direction:column;gap:8px;width:100%;">
-        <button type="button" class="res-open-btn" id="resOpenBtnTop">⏰ 예약하기</button>
-        <a href="tel:01028257793" class="res-call-btn">📞 직접 전화하기</a>
-      </div>
     </div>
   </header>
+
+  <div class="res-cta-wrap">
+    <button type="button" class="res-open-btn" id="resOpenBtnTop">⏰ 예약하기</button>
+    <a href="tel:01028257793" class="res-call-btn">📞 직접 전화하기 (010-2825-7793)</a>
+    <button type="button" class="res-last-pill" id="resLastPill">
+      <span id="resLastText">내 최근 예약 상태 보기</span>
+      <span style="color:#d95d16;">확인 ›</span>
+    </button>
+  </div>
 
   <section class="card" id="menuSection" aria-label="메뉴판">
     <div class="card-head">
@@ -1391,15 +1396,6 @@
     </div>
   </section>
 
-  <div class="res-cta-wrap">
-    <button type="button" class="res-open-btn" id="resOpenBtnBottom">⏰ 예약하기</button>
-    <a href="tel:01028257793" class="res-call-btn">📞 직접 전화하기 (010-2825-7793)</a>
-    <button type="button" class="res-last-pill" id="resLastPill">
-      <span id="resLastText">내 최근 예약 상태 보기</span>
-      <span style="color:#d95d16;">확인 ›</span>
-    </button>
-  </div>
-
   <footer class="footer">돈키오돈까스 · 바삭바삭 맛있는 돈가스 푸드트럭</footer>
 </main>
 
@@ -1498,7 +1494,6 @@
 
   const backdrop = document.getElementById("resBackdrop");
   const openTop = document.getElementById("resOpenBtnTop");
-  const openBottom = document.getElementById("resOpenBtnBottom");
   const closeBtn = document.getElementById("resCloseBtn");
   const form = document.getElementById("resForm");
   const phoneInput = document.getElementById("resPhone");
@@ -1696,7 +1691,6 @@
   }
 
   openTop.addEventListener("click", () => openModal("form"));
-  openBottom.addEventListener("click", () => openModal("form"));
   closeBtn.addEventListener("click", closeModal);
   backdrop.addEventListener("click", (e) => {
     if (e.target === backdrop) closeModal();
