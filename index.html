@@ -751,6 +751,177 @@
     font-weight: 800;
     color: var(--accent);
   }
+
+  /* Reservation Status Table (17:00~19:30) */
+  .slot-legend {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--quiet);
+    align-items: center;
+  }
+  .legend-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    margin-right: 4px;
+    vertical-align: -2px;
+  }
+  .legend-dot.open {
+    background: #fff4dd;
+    border: 1px solid #d9b87c;
+  }
+  .legend-dot.booked {
+    background: #dc2626;
+  }
+  .legend-dot.picked {
+    background: #fff;
+    border: 2px solid #d95d16;
+  }
+  .slot-group-title {
+    margin: 6px 0 2px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--accent-deep);
+    background: var(--fill);
+    padding: 6px 10px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .slot-table {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .slot-row {
+    display: grid;
+    grid-template-columns: 62px 1fr;
+    gap: 7px;
+    align-items: stretch;
+  }
+  .slot-time-lbl {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text);
+    background: var(--fill-soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  .slot-cells {
+    display: grid;
+    gap: 6px;
+  }
+  .slot-cells.cols-2 { grid-template-columns: 1fr 1fr; }
+  .slot-cells.cols-1 { grid-template-columns: 1fr; }
+  .slot-cell {
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1.5px solid #e7d2a8;
+    background: #fffaf0;
+    color: var(--quiet);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px 8px;
+    cursor: pointer;
+    transition: transform 100ms ease, border-color 120ms ease, background 120ms ease;
+    font-variant-numeric: tabular-nums;
+  }
+  .slot-cell:active { transform: scale(0.97); }
+  .slot-cell.selected {
+    border-color: #d95d16;
+    background: #ffede0;
+    color: #b44308;
+    box-shadow: 0 0 0 2px rgba(217, 93, 22, 0.22);
+  }
+  .slot-cell.booked {
+    background: #dc2626;
+    border-color: #b91c1c;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    cursor: not-allowed;
+  }
+  .slot-cell.booked .slot-st {
+    font-size: 10px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.22);
+    padding: 2px 5px;
+    border-radius: 999px;
+    letter-spacing: 0;
+  }
+  .slot-order-box {
+    margin-top: 8px;
+    padding-top: 14px;
+    border-top: 1.5px dashed var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .slot-selected-bar {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--accent-deep);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .slot-caution {
+    background: #fef2f2;
+    border: 1.5px solid #ef4444;
+    color: #dc2626;
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1.45;
+  }
+  .privacy-mini {
+    font-size: 11.5px;
+    color: var(--quiet);
+    font-weight: 500;
+    margin-top: -3px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .slot-cell {
+      background: #2b2116;
+      border-color: rgba(255, 224, 160, 0.2);
+      color: #c9b59b;
+    }
+    .slot-cell.selected {
+      background: rgba(255, 140, 66, 0.2);
+      border-color: #ff8c42;
+      color: #ffd0b0;
+    }
+    .slot-cell.booked {
+      background: #dc2626;
+      border-color: #ef4444;
+      color: #ffffff;
+    }
+    .slot-caution {
+      background: rgba(220, 38, 38, 0.16);
+      border-color: #f87171;
+      color: #fca5a5;
+    }
+  }
   .footer {
     text-align: center;
     font-size: 12px;
@@ -771,7 +942,7 @@
       <h1>돈키오돈까스</h1>
       <p>기다림 없이 <strong>원하는 시간에 맞춰 미리 예약</strong>하세요! 방금 튀겨낸 바삭한 돈가스를 픽업 시간에 딱 맞춰 준비해 드립니다.</p>
       <div class="hero-actions">
-        <a class="hero-btn primary" href="#boardForm">⏰ 시간 예약 주문하기</a>
+        <a class="hero-btn primary" href="#slotSection">⏰ 예약 주문현황표 보기</a>
         <a class="hero-btn secondary" href="#menuSection">메뉴·가격 보기</a>
       </div>
     </div>
@@ -936,7 +1107,59 @@
     </div>
   </section>
 
-  <section class="card" id="boardForm" aria-label="시간 예약 주문 및 후기 작성">
+  <section class="card" id="slotSection" aria-label="예약 주문현황표">
+    <div class="card-head">
+      <h2 class="card-title">📅 예약 주문현황표</h2>
+      <span class="tap-hint" id="slotDateLabel">17:00 ~ 19:30</span>
+    </div>
+    <div class="slot-legend">
+      <span><i class="legend-dot open"></i>예약 가능 (터치해 선택)</span>
+      <span><i class="legend-dot booked"></i>주문 완료 (뒷자리 4개 표시)</span>
+      <span><i class="legend-dot picked"></i>내가 고른 시간</span>
+    </div>
+
+    <div class="slot-group-title">
+      <span>17:00 ~ 18:30 (10분 단위 · 시간당 2건)</span>
+      <span id="slotSummary1"></span>
+    </div>
+    <div class="slot-table" id="slotTable1"></div>
+
+    <div class="slot-group-title">
+      <span>18:40 ~ 19:30 (5분 단위 · 시간당 1건)</span>
+      <span id="slotSummary2"></span>
+    </div>
+    <div class="slot-table" id="slotTable2"></div>
+
+    <div class="slot-order-box" id="slotOrderBox">
+      <h3 class="card-title" style="font-size:15.5px;">🧾 예약 주문하기</h3>
+      <div class="slot-selected-bar">
+        <span id="selectedSlotText">위 표에서 원하시는 빈 시간을 눌러 주세요</span>
+      </div>
+
+      <label class="field">
+        예약 시간 선택
+        <select id="slotSelect" style="width:100%; border:1.5px solid transparent; background:var(--fill-soft); color:var(--text); font:inherit; font-size:15px; border-radius:12px; padding:11px 12px; min-height:44px;"></select>
+      </label>
+
+      <label class="field">
+        전화번호
+        <input type="tel" id="slotPhoneInput" inputmode="tel" maxlength="16" placeholder="예: 010-1234-5678 또는 뒷자리 5678">
+        <span class="privacy-mini">개인정보 보호를 위해 현황표 빨간 칸에는 뒷자리 4자리만 표시돼요.</span>
+      </label>
+
+      <label class="field">
+        메뉴
+        <input type="text" id="slotMenuInput" maxlength="120" placeholder="예: 세트1 (등심2+치즈1+치킨3) 1개">
+      </label>
+
+      <div class="slot-caution">주의사항: 주문시 1칸당 1set 주문 가능</div>
+
+      <button type="button" class="btn-primary" id="slotSubmitBtn" style="width:100%; min-height:48px;">⏰ 이 시간으로 예약 주문하기</button>
+      <div class="toast" id="slotToast" role="status"></div>
+    </div>
+  </section>
+
+  <section class="card" id="boardForm" aria-label="맛 후기 및 응원 작성">
     <div class="card-head">
       <h2 class="card-title">⏰ 시간 예약 주문 · 메모 남기기</h2>
     </div>
@@ -1175,6 +1398,7 @@ function saveLocal() {
 }
 
 function renderNotes() {
+  if (typeof renderSlotTable === "function") renderSlotTable();
   const list = activeFilter === "all" ? notes : notes.filter(n => (n.color || "order") === activeFilter);
   noteCount.textContent = `${list.length}개`;
   if (!list.length) {
@@ -1227,8 +1451,15 @@ document.querySelectorAll(".cat-chip").forEach(btn => {
 
 document.querySelectorAll(".set-item").forEach(btn => {
   btn.addEventListener("click", () => {
-    setCat("order");
     const pick = btn.dataset.pick;
+    if (slotMenuInput) {
+      slotMenuInput.value = pick;
+      document.getElementById("slotSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      slotMenuInput.focus();
+      showSlotToast("선택한 메뉴가 예약 주문란에 들어갔어요! 빈 시간을 눌러 주세요.");
+      return;
+    }
+    setCat("order");
     bodyInput.value = bodyInput.value.trim() ? `${bodyInput.value.trim()}\n${pick}` : `${pick} 예약합니다!`;
     charCount.textContent = `${bodyInput.value.length} / 500자`;
     document.getElementById("boardForm").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1371,6 +1602,217 @@ notesGrid.addEventListener("click", async (e) => {
     openDelId = null;
     renderNotes();
     showToast("글을 삭제했어요.");
+  }
+});
+
+// ===== 예약 주문현황표 설정 =====
+const SLOT_DEFS = [];
+// 17:00 ~ 18:30: 10분 단위, 시간당 2건
+for (let m = 17 * 60; m <= 18 * 60 + 30; m += 10) {
+  const hh = String(Math.floor(m / 60)).padStart(2, "0");
+  const mm = String(m % 60).padStart(2, "0");
+  SLOT_DEFS.push({ group: 1, time: `${hh}:${mm}`, capacity: 2 });
+}
+// 18:40 ~ 19:30: 5분 단위, 시간당 1건
+for (let m = 18 * 60 + 40; m <= 19 * 60 + 30; m += 5) {
+  const hh = String(Math.floor(m / 60)).padStart(2, "0");
+  const mm = String(m % 60).padStart(2, "0");
+  SLOT_DEFS.push({ group: 2, time: `${hh}:${mm}`, capacity: 1 });
+}
+
+const slotTable1 = document.getElementById("slotTable1");
+const slotTable2 = document.getElementById("slotTable2");
+const slotSummary1 = document.getElementById("slotSummary1");
+const slotSummary2 = document.getElementById("slotSummary2");
+const slotDateLabel = document.getElementById("slotDateLabel");
+const slotSelect = document.getElementById("slotSelect");
+const selectedSlotText = document.getElementById("selectedSlotText");
+const slotPhoneInput = document.getElementById("slotPhoneInput");
+const slotMenuInput = document.getElementById("slotMenuInput");
+const slotSubmitBtn = document.getElementById("slotSubmitBtn");
+const slotToast = document.getElementById("slotToast");
+
+let selectedSlotKey = ""; // e.g. "17:30#1"
+
+function kstDateStr(iso) {
+  const d = iso ? new Date(iso) : new Date();
+  if (isNaN(d.getTime())) return "";
+  const kst = new Date(d.getTime() + 9 * 60 * 60 * 1000);
+  return kst.toISOString().slice(0, 10);
+}
+
+function showSlotToast(msg, type = "ok") {
+  slotToast.textContent = msg;
+  slotToast.className = "toast " + type;
+  clearTimeout(showSlotToast._t);
+  showSlotToast._t = setTimeout(() => { slotToast.className = "toast"; }, 3000);
+}
+
+function parseSlotMap() {
+  const today = kstDateStr();
+  const map = {};
+  notes.forEach(n => {
+    if ((n.color || "order") !== "order") return;
+    if (n.status === "rejected") return;
+    if (kstDateStr(n.created_at) !== today) return;
+    const m = String(n.body || "").match(/^\[예약표\s+(\d{2}:\d{2})\s+#(\d+)\s*\|\s*(\d{4})\]/);
+    if (!m) return;
+    const key = `${m[1]}#${m[2]}`;
+    if (!map[key]) {
+      map[key] = { last4: m[3], status: n.status || "pending", id: n.id };
+    }
+  });
+  return map;
+}
+
+function updateSelectedSlotText() {
+  if (!selectedSlotKey) {
+    selectedSlotText.textContent = "위 표에서 원하시는 빈 시간을 눌러 주세요";
+    return;
+  }
+  const [t, s] = selectedSlotKey.split("#");
+  const def = SLOT_DEFS.find(x => x.time === t);
+  selectedSlotText.textContent = def && def.capacity > 1
+    ? `선택한 시간: ${t} (${s}번 칸)`
+    : `선택한 시간: ${t}`;
+}
+
+function renderSlotTable() {
+  const today = kstDateStr();
+  slotDateLabel.textContent = `${today.slice(5).replace("-", "/")} · 17:00~19:30`;
+  const booked = parseSlotMap();
+
+  if (selectedSlotKey && booked[selectedSlotKey]) {
+    selectedSlotKey = "";
+  }
+
+  let g1Open = 0, g1Total = 0, g2Open = 0, g2Total = 0;
+  const rows1 = [], rows2 = [];
+  const opts = ['<option value="">시간을 선택해 주세요</option>'];
+
+  SLOT_DEFS.forEach(def => {
+    const cells = [];
+    for (let i = 1; i <= def.capacity; i++) {
+      const key = `${def.time}#${i}`;
+      const info = booked[key];
+      if (def.group === 1) { g1Total++; if (!info) g1Open++; }
+      else { g2Total++; if (!info) g2Open++; }
+
+      if (info) {
+        const stTxt = info.status === "approved" ? "확정" : "대기";
+        cells.push(`<button type="button" class="slot-cell booked" disabled aria-label="${def.time} 주문 완료 ${info.last4}"><span>${escapeHtml(info.last4)}</span><span class="slot-st">${stTxt}</span></button>`);
+      } else {
+        const isSel = selectedSlotKey === key;
+        const label = def.capacity > 1 ? `빈자리 ${i}` : "예약 가능";
+        cells.push(`<button type="button" class="slot-cell ${isSel ? "selected" : ""}" data-slot-key="${key}">${label}</button>`);
+        const optLabel = def.capacity > 1 ? `${def.time} (${i}번 칸)` : def.time;
+        opts.push(`<option value="${key}" ${isSel ? "selected" : ""}>${optLabel}</option>`);
+      }
+    }
+    const html = `<div class="slot-row"><div class="slot-time-lbl">${def.time}</div><div class="slot-cells cols-${def.capacity}">${cells.join("")}</div></div>`;
+    if (def.group === 1) rows1.push(html);
+    else rows2.push(html);
+  });
+
+  slotTable1.innerHTML = rows1.join("");
+  slotTable2.innerHTML = rows2.join("");
+  slotSummary1.textContent = `남은 ${g1Open}/${g1Total}칸`;
+  slotSummary2.textContent = `남은 ${g2Open}/${g2Total}칸`;
+  slotSelect.innerHTML = opts.join("");
+  updateSelectedSlotText();
+}
+
+function handleSlotPick(e) {
+  const btn = e.target.closest("button[data-slot-key]");
+  if (!btn || btn.disabled) return;
+  selectedSlotKey = btn.dataset.slotKey;
+  renderSlotTable();
+  document.getElementById("slotOrderBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  slotPhoneInput.focus();
+}
+slotTable1.addEventListener("click", handleSlotPick);
+slotTable2.addEventListener("click", handleSlotPick);
+
+slotSelect.addEventListener("change", () => {
+  selectedSlotKey = slotSelect.value;
+  renderSlotTable();
+});
+
+slotSubmitBtn.addEventListener("click", async () => {
+  if (!selectedSlotKey) {
+    showSlotToast("먼저 예약할 시간을 선택해 주세요!", "err");
+    slotSelect.focus();
+    return;
+  }
+  const digits = slotPhoneInput.value.replace(/\D/g, "");
+  if (digits.length < 4) {
+    showSlotToast("전화번호(또는 뒷자리 4자리)를 입력해 주세요!", "err");
+    slotPhoneInput.focus();
+    return;
+  }
+  const menu = slotMenuInput.value.trim();
+  if (!menu) {
+    showSlotToast("주문하실 메뉴를 입력해 주세요!", "err");
+    slotMenuInput.focus();
+    return;
+  }
+
+  const booked = parseSlotMap();
+  if (booked[selectedSlotKey]) {
+    showSlotToast("방금 다른 손님이 먼저 예약하신 시간이에요. 다른 시간을 골라 주세요!", "err");
+    selectedSlotKey = "";
+    renderSlotTable();
+    return;
+  }
+
+  const last4 = digits.slice(-4);
+  const [slotTime, slotIdx] = selectedSlotKey.split("#");
+  const author = `손님(${last4})`;
+  const body = `[예약표 ${slotTime} #${slotIdx} | ${last4}] ${menu}`;
+
+  slotSubmitBtn.disabled = true;
+  try {
+    if (IS_REMOTE) {
+      let res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}`, {
+        method: "POST",
+        headers: sbHeaders({ "Prefer": "return=representation" }),
+        body: JSON.stringify({ author, body, color: "order", likes: 0, pin_hash: "", status: "pending" })
+      });
+      if (!res.ok) {
+        res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}`, {
+          method: "POST",
+          headers: sbHeaders({ "Prefer": "return=representation" }),
+          body: JSON.stringify({ author, body, color: "order", likes: 0, pin_hash: "" })
+        });
+      }
+      if (!res.ok) throw new Error("insert failed");
+      const [created] = await res.json();
+      if (created && !created.status) created.status = "pending";
+      notes.unshift(created);
+      notifyOwner(author, body);
+    } else {
+      notes.unshift({
+        id: "n-" + Date.now(),
+        author,
+        body,
+        color: "order",
+        likes: 0,
+        status: "pending",
+        pin_hash: "",
+        created_at: new Date().toISOString()
+      });
+      saveLocal();
+    }
+    selectedSlotKey = "";
+    slotPhoneInput.value = "";
+    slotMenuInput.value = "";
+    renderSlotTable();
+    renderNotes();
+    showSlotToast(`${slotTime} 예약 접수 완료! 빨간 칸에 ${last4}가 표시돼요 😊`);
+  } catch (err) {
+    showSlotToast("예약 저장에 실패했어요. 잠시 후 다시 시도해 주세요.", "err");
+  } finally {
+    slotSubmitBtn.disabled = false;
   }
 });
 
