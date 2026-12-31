@@ -1246,6 +1246,7 @@
     <div class="hero-body">
       <span class="hero-kicker">바삭바삭 맛있는 푸드트럭</span>
       <h1>돈키오돈까스</h1>
+      <div id="todayMarketBadge" style="display:inline-flex;align-items:center;gap:6px;margin:8px 0 6px;padding:6px 13px;border-radius:999px;background:linear-gradient(135deg,#fff3d6 0%,#ffe4a8 100%);border:1.5px solid #e6b85c;color:#78350f;font-size:13.5px;font-weight:800;letter-spacing:-0.01em;box-shadow:0 3px 10px rgba(217,119,6,0.12);">📅 금일 날짜 불러오는 중…</div>
       <p>방금 튀겨낸 바삭한 돈가스를 기다림 없이 미리 예약해 보세요!</p>
     </div>
   </header>
@@ -1792,6 +1793,18 @@
     currentRes = saved;
     renderStatus(saved.status || "pending");
     startPolling();
+  }
+
+  // Render live Korea date + market day badge (예: 금일 1월 1일 금요장)
+  const marketBadge = document.getElementById("todayMarketBadge");
+  if (marketBadge) {
+    const now = new Date();
+    const kst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+    const days = ["일요장", "월요장", "화요장", "수요장", "목요장", "금요장", "토요장"];
+    const m = kst.getMonth() + 1;
+    const d = kst.getDate();
+    const dayLabel = days[kst.getDay()];
+    marketBadge.textContent = `📅 금일 ${m}월 ${d}일 · ${dayLabel}`;
   }
 
   // Tap any menu card on the menu board to open reservation popup pre-filled!
