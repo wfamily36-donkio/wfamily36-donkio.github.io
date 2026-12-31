@@ -1240,12 +1240,46 @@
     50% { transform: scale(1.35); opacity: 0.55; }
   }
   .market-live-dot {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 999px;
-    background: #dc2626;
+    background: #fbbf24;
+    box-shadow: 0 0 0 2.5px rgba(251, 191, 36, 0.28);
     display: inline-block;
     animation: dotPulse 1.8s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  .market-stamp {
+    flex-shrink: 0;
+    background: linear-gradient(155deg, #2b231b 0%, #1a1510 100%);
+    border: 1.5px solid #f5b82e;
+    border-radius: 16px;
+    padding: 8px 14px 7px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(31, 26, 20, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    user-select: none;
+    line-height: 1;
+  }
+  .market-stamp-date {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-family: "Pretendard", sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #fde68a;
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .market-stamp-day {
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 27px;
+    font-weight: 400;
+    color: #ffffff;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
   }
 </style>
 </head>
@@ -1259,16 +1293,12 @@
       <span class="hero-kicker">바삭바삭 맛있는 푸드트럭</span>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap;">
         <h1 style="margin:0;line-height:1.15;">돈키오돈까스</h1>
-        <div id="todayMarketBadge" style="transform:rotate(-4deg);text-align:right;line-height:0.95;flex-shrink:0;padding:2px 4px 0 0;user-select:none;">
-          <div style="display:inline-flex;align-items:center;gap:5px;justify-content:flex-end;margin-bottom:2px;">
-            <span class="market-live-dot"></span>
-            <span id="marketDateTop" style="font-size:13.5px;font-weight:800;color:#475569;letter-spacing:0.06em;">1.1</span>
+        <div id="todayMarketBadge" class="market-stamp">
+          <div class="market-stamp-date">
+            <span class="market-live-dot" aria-hidden="true"></span>
+            <span id="marketDateTop">1월 1일</span>
           </div>
-          <div id="marketDayBig" style="font-family:'Yeon Sung',serif;font-size:46px;font-weight:400;color:#111827;letter-spacing:-0.01em;text-shadow:0 4px 12px rgba(17,24,39,0.10);">금요<span style="color:#dc2626;">장</span></div>
-          <svg viewBox="0 0 132 14" width="118" height="12" style="display:block;margin:-2px 0 0 auto;" aria-hidden="true">
-            <path d="M4 9 C38 2, 86 2, 128 7" fill="none" stroke="#dc2626" stroke-width="3.6" stroke-linecap="round"/>
-            <circle cx="126" cy="10.5" r="2.1" fill="#111827"/>
-          </svg>
+          <div id="marketDayBig" class="market-stamp-day">금요<span style="color:#fbbf24;">장</span></div>
         </div>
       </div>
       <p style="margin-top:8px;">방금 튀겨낸 바삭한 돈가스를 기다림 없이 미리 예약해 보세요!</p>
@@ -1848,8 +1878,8 @@
     const now = new Date();
     const kst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
     const prefixes = ["일요", "월요", "화요", "수요", "목요", "금요", "토요"];
-    marketDateTop.textContent = `${kst.getMonth() + 1}.${kst.getDate()}`;
-    marketDayBig.innerHTML = `${prefixes[kst.getDay()]}<span style="color:#dc2626;">장</span>`;
+    marketDateTop.textContent = `${kst.getMonth() + 1}월 ${kst.getDate()}일`;
+    marketDayBig.innerHTML = `${prefixes[kst.getDay()]}<span style="color:#fbbf24;">장</span>`;
   }
 
   // Tap any menu card on the menu board to open reservation popup pre-filled!
