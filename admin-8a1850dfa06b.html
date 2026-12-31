@@ -7,254 +7,479 @@
 <title>돈키오 주문 승인</title>
 <style>
   :root {
-    --bg: #fffaf0;
-    --card: #ffffff;
-    --fill: #fff3d6;
-    --fill-soft: #fcf6e8;
-    --text: #2c2013;
-    --quiet: #745f46;
-    --line: rgba(44, 32, 19, 0.08);
-    --accent: #d95d16;
-    --ok: #157347;
-    --ok-bg: #e3f9ec;
-    --warn: #9a5b00;
-    --warn-bg: #fff3d1;
-    --err: #b42318;
-    --err-bg: #fde8e8;
-    --shadow: 0 8px 24px rgba(120, 74, 10, 0.09);
+    --bg: #f6f3ec;
+    --surface: #ffffff;
+    --surface-sub: #faf7f0;
+    --ink: #1f1a14;
+    --ink-sub: #6b6154;
+    --line: rgba(31, 26, 20, 0.08);
+    --brand: #e06d1f;
+    --amber-bg: #fff6e0;
+    --amber-line: #f0b429;
+    --amber-ink: #92400e;
+    --green: #15803d;
+    --green-bg: #ecfdf3;
+    --green-line: #86efac;
+    --orange-bg: #fff7ed;
+    --orange-line: #fdba74;
+    --orange-ink: #c2410c;
+    --red: #b91c1c;
+    --red-bg: #fef2f2;
+    --red-line: #fecaca;
+    --blue-bg: #eff6ff;
+    --blue-line: #bfdbfe;
+    --blue-ink: #1d4ed8;
+    --shadow: 0 6px 20px rgba(31, 26, 20, 0.06);
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0;
     background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
     -webkit-font-smoothing: antialiased;
+    padding-bottom: env(safe-area-inset-bottom);
   }
   .wrap {
-    max-width: 640px;
+    max-width: 600px;
     margin: 0 auto;
-    padding: 16px 14px 48px;
+    padding: 14px 12px 48px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
+
+  /* Header */
   .hero {
-    background: linear-gradient(145deg, #ffd24c 0%, #f4a81a 60%, #e58314 100%);
-    color: #2f1f0c;
-    border-radius: 22px;
-    padding: 16px 18px;
-    box-shadow: 0 10px 24px rgba(217, 143, 0, 0.24);
+    background: #1f1a14;
+    color: #fff;
+    border-radius: 20px;
+    padding: 15px 16px;
+    box-shadow: 0 10px 26px rgba(31, 26, 20, 0.16);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 12px;
   }
+  .hero-left { min-width: 0; }
   .hero h1 {
     margin: 0;
-    font-size: 20px;
-    font-weight: 900;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .hero-badge {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.24);
+    flex-shrink: 0;
   }
   .hero-sub {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #4a2d0d;
-    margin-top: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #d6cfc2;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
   }
   .btn-refresh {
-    border: 0;
-    background: #3b230c;
-    color: #ffe588;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fde68a;
     font: inherit;
     font-size: 13px;
-    font-weight: 800;
-    padding: 10px 14px;
+    font-weight: 700;
+    padding: 0 14px;
+    min-height: 40px;
     border-radius: 12px;
     cursor: pointer;
     white-space: nowrap;
+    transition: transform 100ms ease, background 150ms ease;
   }
+  .btn-refresh:active { transform: scale(0.95); background: rgba(255, 255, 255, 0.18); }
+
+  /* Stats */
   .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
   }
   .stat {
-    background: var(--card);
+    background: var(--surface);
     border-radius: 16px;
-    padding: 12px 8px;
+    padding: 13px 8px 11px;
     text-align: center;
     box-shadow: var(--shadow);
-    border: 1px solid var(--line);
+    border: 2px solid transparent;
     cursor: pointer;
+    transition: transform 100ms ease, border-color 150ms ease;
   }
-  .stat.active { outline: 2.5px solid var(--accent); }
-  .stat-num { font-size: 22px; font-weight: 900; }
-  .stat-num.p { color: var(--warn); }
-  .stat-num.a { color: var(--ok); }
-  .stat-num.r { color: var(--err); }
-  .stat-lbl { font-size: 12px; font-weight: 700; color: var(--quiet); margin-top: 2px; }
+  .stat:active { transform: scale(0.97); }
+  .stat.active[data-filter="pending"] { border-color: var(--amber-line); background: #fffdf5; }
+  .stat.active[data-filter="approved"] { border-color: var(--green); background: #f6fef9; }
+  .stat.active[data-filter="rejected"] { border-color: var(--red); background: #fffafa; }
+  .stat-num {
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .stat-num.p { color: #d97706; }
+  .stat-num.a { color: var(--green); }
+  .stat-num.r { color: var(--red); }
+  .stat-lbl {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-sub);
+    margin-top: 4px;
+  }
 
+  /* Toast */
   .toast {
     display: none;
-    padding: 10px 14px;
+    padding: 11px 14px;
     border-radius: 12px;
     font-size: 13.5px;
-    font-weight: 800;
+    font-weight: 700;
     text-align: center;
-  }
-  .toast.ok { display: block; background: var(--ok-bg); color: var(--ok); }
-  .toast.err { display: block; background: var(--err-bg); color: var(--err); }
-
-  .filters {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    padding-bottom: 2px;
-  }
-  .chip {
-    border: 0;
-    background: var(--fill);
-    color: var(--text);
-    font: inherit;
-    font-size: 13px;
-    font-weight: 800;
-    padding: 8px 13px;
-    border-radius: 999px;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  .chip.active { background: var(--accent); color: #fff; }
-
-  .list { display: flex; flex-direction: column; gap: 10px; }
-  .card {
-    background: var(--card);
-    border-radius: 18px;
-    padding: 15px;
     box-shadow: var(--shadow);
-    border: 1px solid var(--line);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
   }
-  .card.pending { border: 2px solid #f0b429; }
-  .card-head {
+  .toast.ok { display: block; background: var(--green); color: #fff; }
+  .toast.err { display: block; background: var(--red); color: #fff; }
+
+  /* Toolbar */
+  .toolbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
   }
-  .who {
+  .filters {
     display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 15px;
-    font-weight: 900;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 2px 0;
   }
-  .cat-tag {
-    font-size: 11px;
-    font-weight: 800;
-    padding: 3px 8px;
+  .filters::-webkit-scrollbar { display: none; }
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-sub);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    min-height: 36px;
+    padding: 0 13px;
     border-radius: 999px;
-    background: var(--fill);
-    color: var(--accent);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 100ms ease, background 150ms ease;
   }
-  .time { font-size: 12px; color: var(--quiet); font-weight: 600; white-space: nowrap; }
-  .body {
-    font-size: 15px;
-    line-height: 1.55;
-    white-space: pre-wrap;
-    word-break: break-word;
-    background: var(--fill-soft);
-    border-radius: 12px;
-    padding: 11px 12px;
+  .chip:active { transform: scale(0.96); }
+  .chip.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
   }
-  .status-line {
+  .btn-del-all {
+    border: 1px solid var(--red-line);
+    background: var(--red-bg);
+    color: var(--red);
+    font: inherit;
     font-size: 12.5px;
     font-weight: 800;
-    padding: 4px 10px;
+    min-height: 36px;
+    padding: 0 12px;
     border-radius: 999px;
-    width: fit-content;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
   }
-  .status-pending { background: var(--warn-bg); color: var(--warn); }
-  .status-approved { background: var(--ok-bg); color: var(--ok); }
-  .status-rejected { background: var(--err-bg); color: var(--err); }
+  .btn-del-all:active { transform: scale(0.96); }
 
-  .actions {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr auto;
+  /* Cards */
+  .list { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 15px;
+    box-shadow: var(--shadow);
+    border: 1.5px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .card.pending {
+    border: 2px solid var(--amber-line);
+    box-shadow: 0 8px 24px rgba(217, 119, 6, 0.12);
+  }
+  .card.approved { border-color: var(--green-line); }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: 8px;
+  }
+  .card-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .pickup-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #1f1a14;
+    color: #fde68a;
+    font-size: 15px;
+    font-weight: 900;
+    padding: 5px 11px;
+    border-radius: 10px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .cat-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: var(--surface-sub);
+    color: var(--ink-sub);
+  }
+  .status-pill {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .status-pending { background: var(--amber-bg); color: var(--amber-ink); border: 1px solid #fcd34d; }
+  .status-approved { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-line); }
+  .status-rejected { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-line); }
+  .status-full { background: var(--orange-bg); color: var(--orange-ink); border: 1px solid var(--orange-line); }
+
+  .time-created {
+    font-size: 11.5px;
+    color: var(--ink-sub);
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Order Menu Box */
+  .order-box {
+    background: var(--surface-sub);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .order-menu {
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.4;
+    color: var(--ink);
+    word-break: break-word;
+  }
+  .order-meta {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-sub);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Contact Row */
+  .contact-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .contact-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 800;
+    transition: transform 100ms ease;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 8px;
+  }
+  .contact-btn:active { transform: scale(0.97); }
+  .contact-tel { background: var(--blue-bg); color: var(--blue-ink); border: 1px solid var(--blue-line); }
+  .contact-sms { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-line); }
+
+  /* Action Grid */
+  .action-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 2px;
+  }
+  .action-row {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 8px;
+  }
+  .action-row.even {
+    grid-template-columns: 1fr 1fr;
+  }
+  .action-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 4px;
+    border-top: 1px dashed var(--line);
   }
   .btn {
     border: 0;
     font: inherit;
     font-size: 14.5px;
     font-weight: 800;
-    padding: 12px 12px;
+    min-height: 48px;
+    padding: 0 12px;
     border-radius: 13px;
-    min-height: 46px;
     cursor: pointer;
-    transition: transform 100ms ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: transform 100ms ease, opacity 150ms ease;
   }
   .btn:active { transform: scale(0.96); }
-  .btn:disabled { opacity: 0.55; }
-  .btn-approve { background: var(--ok); color: #fff; }
-  .btn-reject { background: var(--err-bg); color: var(--err); }
-  .btn-reset { background: var(--fill); color: var(--quiet); font-size: 13px; padding: 12px 11px; }
+  .btn:disabled { opacity: 0.5; }
+  .btn-approve-main {
+    background: var(--green);
+    color: #fff;
+    min-height: 52px;
+    font-size: 15.5px;
+    box-shadow: 0 4px 12px rgba(21, 128, 61, 0.24);
+  }
+  .btn-approve-soft {
+    background: var(--green-bg);
+    color: var(--green);
+    border: 1.5px solid var(--green-line);
+    min-height: 52px;
+  }
+  .btn-full {
+    background: var(--orange-bg);
+    color: var(--orange-ink);
+    border: 1.5px solid var(--orange-line);
+    min-height: 46px;
+    font-size: 13.5px;
+  }
+  .btn-reject {
+    background: var(--red-bg);
+    color: var(--red);
+    border: 1.5px solid var(--red-line);
+    min-height: 46px;
+    font-size: 13.5px;
+  }
+  .btn-ghost {
+    border: 1px solid var(--line);
+    background: var(--surface-sub);
+    color: var(--ink-sub);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .btn-ghost:active { transform: scale(0.96); }
+  .btn-del {
+    border: 1px solid var(--red-line);
+    background: var(--red-bg);
+    color: var(--red);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    min-height: 36px;
+    padding: 0 13px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .btn-del:active { transform: scale(0.96); }
 
   .empty {
-    background: var(--card);
-    border-radius: 18px;
-    padding: 36px 16px;
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 44px 16px;
     text-align: center;
-    color: var(--quiet);
-    font-size: 14.5px;
+    color: var(--ink-sub);
+    font-size: 15px;
     font-weight: 700;
-    border: 1px dashed var(--line);
+    border: 1.5px dashed rgba(31, 26, 20, 0.14);
+    box-shadow: var(--shadow);
   }
   .foot-link {
     display: block;
     text-align: center;
-    color: var(--quiet);
+    color: var(--ink-sub);
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
-    padding: 8px;
+    padding: 10px;
   }
 </style>
 </head>
 <body>
 <main class="wrap">
   <header class="hero">
-    <div>
-      <h1>✅ 돈키오 주문 승인</h1>
+    <div class="hero-left">
+      <h1><span class="hero-badge" aria-hidden="true"></span>돈키오 주문 승인</h1>
       <div class="hero-sub" id="lastCheck">불러오는 중...</div>
     </div>
-    <button type="button" class="btn-refresh" id="btnRefresh">새로고침</button>
+    <button type="button" class="btn-refresh" id="btnRefresh">↻ 새로고침</button>
   </header>
 
   <section class="stats" aria-label="주문 현황">
     <div class="stat active" data-filter="pending">
       <div class="stat-num p" id="cntP">0</div>
-      <div class="stat-lbl">⏳ 승인 대기</div>
+      <div class="stat-lbl">승인 대기</div>
     </div>
     <div class="stat" data-filter="approved">
       <div class="stat-num a" id="cntA">0</div>
-      <div class="stat-lbl">✅ 주문 확정</div>
+      <div class="stat-lbl">주문 확정</div>
     </div>
     <div class="stat" data-filter="rejected">
       <div class="stat-num r" id="cntR">0</div>
-      <div class="stat-lbl">❌ 거절·품절</div>
+      <div class="stat-lbl">거절 · 마감</div>
     </div>
   </section>
 
   <div class="toast" id="toast" role="status"></div>
 
-  <div class="filters">
-    <button type="button" class="chip active" data-filter="pending">승인 대기</button>
-    <button type="button" class="chip" data-filter="approved">주문 확정</button>
-    <button type="button" class="chip" data-filter="rejected">거절·품절</button>
-    <button type="button" class="chip" data-filter="all">전체 글</button>
-    <button type="button" class="chip" id="btnDeleteAll" style="margin-left:auto;background:#fef2f2;color:#b91c1c;border-color:#fecaca;">🗑 전체 삭제</button>
+  <div class="toolbar">
+    <div class="filters">
+      <button type="button" class="chip active" data-filter="pending">대기</button>
+      <button type="button" class="chip" data-filter="approved">확정</button>
+      <button type="button" class="chip" data-filter="rejected">거절·마감</button>
+      <button type="button" class="chip" data-filter="all">전체</button>
+    </div>
+    <button type="button" class="btn-del-all" id="btnDeleteAll">🗑 전체 삭제</button>
   </div>
 
   <section class="list" id="list"></section>
@@ -269,15 +494,33 @@ const TABLE_NAME = "tonkatsu_notes";
 
 const CAT_LABEL = { order: "시간 예약", review: "맛 후기", cheer: "응원" };
 const ST_LABEL = {
-  pending:       { text: "⏳ 승인 대기 중",              cls: "status-pending" },
-  approved:      { text: "✅ 주문 확정!",                cls: "status-approved" },
-  rejected:      { text: "❌ 거절·품절",                 cls: "status-rejected" },
-  rejected_full: { text: "📞 예약 마감 (전화 주문 안내)", cls: "status-rejected" }
+  pending:       { text: "⏳ 승인 대기",  cls: "status-pending" },
+  approved:      { text: "✅ 주문 확정",  cls: "status-approved" },
+  rejected:      { text: "❌ 거절·품절",  cls: "status-rejected" },
+  rejected_full: { text: "📞 예약 마감",  cls: "status-full" }
 };
 function isRejected(s) { return s === "rejected" || s === "rejected_full"; }
 function extractPhone(r) {
   const m = String((r.body || "") + " " + (r.author || "")).match(/01[016789][-\s]?\d{3,4}[-\s]?\d{4}/);
   return m ? m[0].replace(/\s+/g, "-") : "";
+}
+function formatPhonePretty(phone) {
+  const d = String(phone || "").replace(/[^0-9]/g, "");
+  if (d.length === 11) return `${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}`;
+  if (d.length === 10) return `${d.slice(0,3)}-${d.slice(3,6)}-${d.slice(6)}`;
+  return phone;
+}
+function parseOrderBody(body) {
+  const raw = String(body || "").trim();
+  const m = raw.match(/^\[(?:예약표?|픽업\s*희망)\s*(\d{1,2}:\d{2})(?:\s*#\d+)?(?:\s*\|\s*([^\]]+))?\]\s*(.*)$/s);
+  if (m) {
+    return {
+      pickupTime: m[1],
+      phoneRaw: (m[2] || "").trim(),
+      menu: (m[3] || "").trim() || raw
+    };
+  }
+  return { pickupTime: "", phoneRaw: "", menu: raw };
 }
 function buildSmsUrl(phone, status, bodyText) {
   const digits = String(phone || "").replace(/[^0-9]/g, "");
@@ -334,7 +577,7 @@ async function load(silent = false) {
     if (!res.ok) {
       const txt = await res.text();
       if (txt.includes("status")) {
-        showToast("Supabase에서 status 열 추가 SQL(1줄)을 먼저 실행해 주세요!", "err");
+        showToast("Supabase에서 status 열 추가 SQL을 먼저 실행해 주세요!", "err");
       } else if (!silent) {
         showToast("불러오기에 실패했어요.", "err");
       }
@@ -344,7 +587,7 @@ async function load(silent = false) {
     rows = Array.isArray(loaded) ? loaded.filter(r => r && r.status !== "deleted") : [];
     const now = new Date();
     document.getElementById("lastCheck").textContent =
-      `5초마다 자동 갱신 · ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}:${String(now.getSeconds()).padStart(2,"0")}`;
+      `5초 자동 갱신 · ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}:${String(now.getSeconds()).padStart(2,"0")}`;
     render();
   } catch {
     if (!silent) showToast("네트워크 오류로 불러오지 못했어요.", "err");
@@ -381,34 +624,50 @@ function render() {
 
   el.innerHTML = list.map(r => {
     const isOrder = (r.color || "order") === "order";
-    const st = ST_LABEL[r.status] || ST_LABEL.pending;
+    const statusKey = r.status || "pending";
+    const st = ST_LABEL[statusKey] || ST_LABEL.pending;
     const phone = extractPhone(r);
+    const prettyPhone = phone ? formatPhonePretty(phone) : "";
     const telHref = phone ? `tel:${phone.replace(/[^0-9]/g, "")}` : "";
+    const parsed = parseOrderBody(r.body);
+    const cardCls = isOrder && statusKey === "pending" ? "pending" : (isOrder && statusKey === "approved" ? "approved" : "");
+    const smsLabel = statusKey === "rejected_full" ? "마감 문자" : statusKey === "rejected" ? "거절 문자" : "확정 문자";
     return `
-      <article class="card ${isOrder && (r.status || "pending") === "pending" ? "pending" : ""}" data-id="${escapeHtml(r.id)}">
-        <div class="card-head">
-          <div class="who">
-            <span class="cat-tag">${CAT_LABEL[r.color] || "시간 예약"}</span>
-            <span>${escapeHtml(r.author)}</span>
+      <article class="card ${cardCls}" data-id="${escapeHtml(r.id)}">
+        <div class="card-top">
+          <div class="card-badges">
+            ${parsed.pickupTime ? `<span class="pickup-badge">⏰ ${escapeHtml(parsed.pickupTime)}</span>` : `<span class="cat-tag">${CAT_LABEL[r.color] || "시간 예약"}</span>`}
+            ${isOrder ? `<span class="status-pill ${st.cls}">${st.text}</span>` : ""}
           </div>
-          <span class="time">${escapeHtml(fmtTime(r.created_at))}</span>
+          <span class="time-created">${escapeHtml(fmtTime(r.created_at))}</span>
         </div>
-        ${isOrder ? `<span class="status-line ${st.cls}">${st.text}</span>` : ""}
-        <div class="body">${escapeHtml(r.body)}</div>
-        ${phone ? `<div style="margin:6px 0 8px;display:flex;gap:6px;flex-wrap:wrap;">
-          <a href="${escapeHtml(telHref)}" style="display:inline-flex;align-items:center;gap:5px;background:#eef6ff;color:#1d4ed8;text-decoration:none;font-size:13px;font-weight:800;padding:6px 11px;border-radius:9px;border:1px solid #bfdbfe;">📞 ${escapeHtml(phone)} 전화</a>
-          <a href="${escapeHtml(buildSmsUrl(phone, (r.status === "approved" || isRejected(r.status)) ? r.status : "approved", r.body))}" style="display:inline-flex;align-items:center;gap:5px;background:#f0fdf4;color:#15803d;text-decoration:none;font-size:13px;font-weight:800;padding:6px 11px;border-radius:9px;border:1px solid #bbf7d0;">💬 ${r.status === "rejected_full" ? "마감 안내 문자" : r.status === "rejected" ? "거절 안내 문자" : "확정 문자"}</a>
+
+        <div class="order-box">
+          <div class="order-menu">${escapeHtml(parsed.menu)}</div>
+          <div class="order-meta">손님: ${escapeHtml(prettyPhone || r.author)}</div>
+        </div>
+
+        ${phone ? `<div class="contact-row">
+          <a class="contact-btn contact-tel" href="${escapeHtml(telHref)}">📞 ${escapeHtml(prettyPhone)}</a>
+          <a class="contact-btn contact-sms" href="${escapeHtml(buildSmsUrl(phone, (statusKey === "approved" || isRejected(statusKey)) ? statusKey : "approved", r.body))}">💬 ${smsLabel}</a>
         </div>` : ""}
+
         ${isOrder ? `
-          <div class="actions" style="flex-wrap:wrap;">
-            <button type="button" class="btn btn-approve" data-status="approved" data-sms="1">✅ 승인+문자</button>
-            <button type="button" class="btn btn-approve" style="background:#f0fdf4;color:#15803d;border:1px solid #86efac;" data-status="approved">승인만</button>
-            <button type="button" class="btn btn-reject" data-status="rejected" data-sms="1">❌ 거절·품절</button>
-            <button type="button" class="btn btn-reject" style="background:#fff7ed;color:#c2410c;border-color:#fdba74;" data-status="rejected_full" data-sms="1">📞 예약 마감(문자)</button>
-            <button type="button" class="btn btn-reset" data-status="pending">대기</button>
-            <button type="button" class="btn btn-reject" style="background:#fef2f2;color:#991b1b;border-color:#fca5a5;" data-action="delete">🗑 삭제</button>
+          <div class="action-group">
+            <div class="action-row">
+              <button type="button" class="btn btn-approve-main" data-status="approved" data-sms="1">✅ 승인 + 문자</button>
+              <button type="button" class="btn btn-approve-soft" data-status="approved">승인만</button>
+            </div>
+            <div class="action-row even">
+              <button type="button" class="btn btn-full" data-status="rejected_full" data-sms="1">📞 예약 마감 (문자)</button>
+              <button type="button" class="btn btn-reject" data-status="rejected" data-sms="1">❌ 거절 · 품절</button>
+            </div>
+            <div class="action-foot">
+              <button type="button" class="btn-ghost" data-status="pending">↩ 대기로 되돌리기</button>
+              <button type="button" class="btn-del" data-action="delete">🗑 삭제</button>
+            </div>
           </div>
-        ` : `<div class="actions"><button type="button" class="btn btn-reject" style="background:#fef2f2;color:#991b1b;border-color:#fca5a5;" data-action="delete">🗑 삭제</button></div>`}
+        ` : `<div class="action-foot"><span></span><button type="button" class="btn-del" data-action="delete">🗑 삭제</button></div>`}
       </article>
     `;
   }).join("");
@@ -424,12 +683,14 @@ document.getElementById("list").addEventListener("click", async (e) => {
       delBtn.textContent = "삭제 확인?";
       delBtn.style.background = "#dc2626";
       delBtn.style.color = "#ffffff";
+      delBtn.style.borderColor = "#dc2626";
       clearTimeout(delBtn._t);
       delBtn._t = setTimeout(() => {
         delBtn.dataset.armed = "";
         delBtn.textContent = "🗑 삭제";
-        delBtn.style.background = "#fef2f2";
-        delBtn.style.color = "#991b1b";
+        delBtn.style.background = "";
+        delBtn.style.color = "";
+        delBtn.style.borderColor = "";
       }, 4000);
       return;
     }
@@ -527,12 +788,14 @@ btnDeleteAll.addEventListener("click", async () => {
     btnDeleteAll.textContent = `${list.length}건 정말 삭제?`;
     btnDeleteAll.style.background = "#dc2626";
     btnDeleteAll.style.color = "#ffffff";
+    btnDeleteAll.style.borderColor = "#dc2626";
     clearTimeout(btnDeleteAll._t);
     btnDeleteAll._t = setTimeout(() => {
       btnDeleteAll.dataset.armed = "";
       btnDeleteAll.textContent = "🗑 전체 삭제";
-      btnDeleteAll.style.background = "#fef2f2";
-      btnDeleteAll.style.color = "#b91c1c";
+      btnDeleteAll.style.background = "";
+      btnDeleteAll.style.color = "";
+      btnDeleteAll.style.borderColor = "";
     }, 4500);
     return;
   }
@@ -570,8 +833,9 @@ btnDeleteAll.addEventListener("click", async () => {
   } finally {
     btnDeleteAll.disabled = false;
     btnDeleteAll.textContent = "🗑 전체 삭제";
-    btnDeleteAll.style.background = "#fef2f2";
-    btnDeleteAll.style.color = "#b91c1c";
+    btnDeleteAll.style.background = "";
+    btnDeleteAll.style.color = "";
+    btnDeleteAll.style.borderColor = "";
   }
 });
 
