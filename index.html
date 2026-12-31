@@ -928,6 +928,251 @@
     color: var(--quiet);
     padding-top: 4px;
   }
+
+  /* Reservation CTA + Popup Modal */
+  .res-cta-wrap {
+    margin: 4px 0 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .res-open-btn {
+    width: 100%;
+    appearance: none;
+    border: 0;
+    background: linear-gradient(135deg, #d95d16 0%, #f08a24 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    min-height: 54px;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(217, 93, 22, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+  .res-open-btn:active { transform: scale(0.985); opacity: 0.94; }
+  .res-last-pill {
+    display: none;
+    width: 100%;
+    appearance: none;
+    border: 1.5px solid #e6d5b8;
+    background: #fffaf0;
+    color: #2b2114;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 11px 14px;
+    border-radius: 13px;
+    cursor: pointer;
+    text-align: left;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .res-last-pill.show { display: flex; }
+  .res-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 18, 12, 0.56);
+    backdrop-filter: blur(4px);
+    z-index: 400;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+  }
+  .res-backdrop.open { display: flex; }
+  @media (min-width: 560px) {
+    .res-backdrop { align-items: center; }
+  }
+  .res-modal {
+    width: 100%;
+    max-width: 440px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #fffdf8;
+    color: #221a10;
+    border-radius: 24px;
+    padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.28);
+    border: 1px solid #f0e3c8;
+  }
+  .res-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .res-modal-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .res-modal-close {
+    appearance: none;
+    border: 0;
+    background: #f3ece0;
+    color: #4b3d2b;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 999px;
+    min-height: 36px;
+    cursor: pointer;
+  }
+  .res-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 15px;
+  }
+  .res-label {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #3a2d1d;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .res-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #d95d16;
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+  .res-input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1.5px solid #e4d5ba;
+    background: #ffffff;
+    color: #1f170d;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 13px;
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease;
+  }
+  .res-input:focus {
+    border-color: #d95d16;
+    box-shadow: 0 0 0 3px rgba(217, 93, 22, 0.14);
+  }
+  .res-hint {
+    font-size: 11.5px;
+    color: #7c6b54;
+    line-height: 1.4;
+  }
+  .res-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .res-chip {
+    appearance: none;
+    border: 1px solid #e6d5b8;
+    background: #fff6e5;
+    color: #4a3519;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 10px;
+    min-height: 34px;
+    cursor: pointer;
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  }
+  .res-chip.active {
+    background: #d95d16;
+    border-color: #d95d16;
+    color: #ffffff;
+  }
+  .res-err {
+    display: none;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 12px;
+    border-radius: 11px;
+    margin-bottom: 12px;
+  }
+  .res-err.show { display: block; }
+  .res-submit-btn {
+    width: 100%;
+    appearance: none;
+    border: 0;
+    background: linear-gradient(135deg, #d95d16 0%, #f08a24 100%);
+    color: #fff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    min-height: 50px;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(217, 93, 22, 0.25);
+  }
+  .res-submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .res-status-card {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+    padding: 14px 8px 6px;
+  }
+  .res-status-card.show { display: flex; }
+  .res-status-badge {
+    display: inline-flex;
+    align-self: center;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 8px 16px;
+    border-radius: 999px;
+  }
+  .res-status-badge.pending { background: #fff3cd; color: #9a5b00; border: 1px solid #f5d67b; }
+  .res-status-badge.approved { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .res-status-badge.rejected { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .res-summary-box {
+    background: #fff7e8;
+    border: 1px solid #eedcb9;
+    border-radius: 14px;
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #2f2314;
+  }
+  .res-again-btn {
+    appearance: none;
+    border: 1.5px solid #e4d5ba;
+    background: #fff;
+    color: #3a2d1d;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    min-height: 44px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
 </style>
 </head>
 <body>
@@ -939,7 +1184,10 @@
     <div class="hero-body">
       <span class="hero-kicker">바삭바삭 맛있는 푸드트럭</span>
       <h1>돈키오돈까스</h1>
-      <p>방금 튀겨낸 바삭한 돈가스를 만나보세요!</p>
+      <p>방금 튀겨낸 바삭한 돈가스를 기다림 없이 미리 예약해 보세요!</p>
+      <div class="hero-actions" style="margin-top:14px;">
+        <button type="button" class="res-open-btn" id="resOpenBtnTop">⏰ 예약하기</button>
+      </div>
     </div>
   </header>
 
@@ -1079,7 +1327,324 @@
     </div>
   </section>
 
+  <div class="res-cta-wrap">
+    <button type="button" class="res-open-btn" id="resOpenBtnBottom">⏰ 예약하기</button>
+    <button type="button" class="res-last-pill" id="resLastPill">
+      <span id="resLastText">내 최근 예약 상태 보기</span>
+      <span style="color:#d95d16;">확인 ›</span>
+    </button>
+  </div>
+
   <footer class="footer">돈키오돈까스 · 바삭바삭 맛있는 돈가스 푸드트럭</footer>
 </main>
+
+<div class="res-backdrop" id="resBackdrop" role="dialog" aria-modal="true" aria-labelledby="resModalTitle">
+  <div class="res-modal">
+    <div class="res-modal-head">
+      <h2 class="res-modal-title" id="resModalTitle">⏰ 돈키오돈까스 예약하기</h2>
+      <button type="button" class="res-modal-close" id="resCloseBtn">닫기</button>
+    </div>
+
+    <form id="resForm" novalidate>
+      <div class="res-field">
+        <label class="res-label" for="resPhone"><span class="res-step-num">1</span>손님 연락처</label>
+        <input class="res-input" id="resPhone" type="tel" inputmode="tel" placeholder="예: 010-1234-5678" autocomplete="tel" required>
+        <span class="res-hint">개인정보 보호를 위해 저장·표시는 전화번호 뒷자리 4자리로 안전하게 처리돼요.</span>
+      </div>
+
+      <div class="res-field">
+        <label class="res-label" for="resTime"><span class="res-step-num">2</span>예약 시간</label>
+        <input class="res-input" id="resTime" type="text" placeholder="예: 18:00 (아래 버튼 눌러도 돼요)" required>
+        <div class="res-chips" id="resTimeChips">
+          <button type="button" class="res-chip" data-time="17:00">17:00</button>
+          <button type="button" class="res-chip" data-time="17:30">17:30</button>
+          <button type="button" class="res-chip" data-time="18:00">18:00</button>
+          <button type="button" class="res-chip" data-time="18:30">18:30</button>
+          <button type="button" class="res-chip" data-time="19:00">19:00</button>
+          <button type="button" class="res-chip" data-time="19:30">19:30</button>
+        </div>
+      </div>
+
+      <div class="res-field">
+        <label class="res-label" for="resMenu"><span class="res-step-num">3</span>메뉴 입력</label>
+        <input class="res-input" id="resMenu" type="text" placeholder="예: 세트1 1개, 치즈 1장" required>
+        <div class="res-chips" id="resMenuChips">
+          <button type="button" class="res-chip" data-menu="세트1">세트1</button>
+          <button type="button" class="res-chip" data-menu="세트2">세트2</button>
+          <button type="button" class="res-chip" data-menu="세트3">세트3</button>
+          <button type="button" class="res-chip" data-menu="세트4">세트4</button>
+          <button type="button" class="res-chip" data-menu="세트5">세트5</button>
+          <button type="button" class="res-chip" data-menu="세트6">세트6</button>
+          <button type="button" class="res-chip" data-menu="A세트">A세트</button>
+          <button type="button" class="res-chip" data-menu="B세트">B세트</button>
+          <button type="button" class="res-chip" data-menu="C세트">C세트</button>
+        </div>
+      </div>
+
+      <div class="res-err" id="resErr" role="alert"></div>
+      <button type="submit" class="res-submit-btn" id="resSubmitBtn">⏰ 예약하기</button>
+    </form>
+
+    <div class="res-status-card" id="resStatusCard">
+      <div class="res-status-badge pending" id="resStatusBadge">⏳ 사장님 승인 대기 중</div>
+      <div id="resStatusMsg" style="font-size:14.5px;font-weight:700;line-height:1.5;color:#2b2114;">
+        예약이 사장님께 바로 전송되었어요!<br>승인되면 이 화면이 자동으로 바뀝니다.
+      </div>
+      <div class="res-summary-box" id="resSummaryBox"></div>
+      <div style="font-size:12px;color:#7c6b54;">상태가 8초마다 자동으로 확인됩니다.</div>
+      <button type="button" class="res-again-btn" id="resNewBtn">새 예약 작성하기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const SUPABASE_URL = "https://mhndfneqpalzqysddwui.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_xsWpcrViQymMjTGojedSBA_3puuMr8G";
+  const TABLE_NAME = "tonkatsu_notes";
+  const NTFY_TOPIC = "donkio-8a1850dfa06b";
+  const ADMIN_URL = "https://wfamily36-donkio.github.io/admin-8a1850dfa06b.html";
+  const LAST_KEY = "donkio_last_res_v1";
+
+  const backdrop = document.getElementById("resBackdrop");
+  const openTop = document.getElementById("resOpenBtnTop");
+  const openBottom = document.getElementById("resOpenBtnBottom");
+  const closeBtn = document.getElementById("resCloseBtn");
+  const form = document.getElementById("resForm");
+  const phoneInput = document.getElementById("resPhone");
+  const timeInput = document.getElementById("resTime");
+  const menuInput = document.getElementById("resMenu");
+  const errBox = document.getElementById("resErr");
+  const submitBtn = document.getElementById("resSubmitBtn");
+  const statusCard = document.getElementById("resStatusCard");
+  const statusBadge = document.getElementById("resStatusBadge");
+  const statusMsg = document.getElementById("resStatusMsg");
+  const summaryBox = document.getElementById("resSummaryBox");
+  const newBtn = document.getElementById("resNewBtn");
+  const lastPill = document.getElementById("resLastPill");
+  const lastText = document.getElementById("resLastText");
+
+  let pollTimer = null;
+  let currentRes = null;
+
+  function esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function getLast4(raw) {
+    const d = String(raw || "").replace(/\D/g, "");
+    return d.length >= 4 ? d.slice(-4) : d;
+  }
+  function showErr(msg) {
+    errBox.textContent = msg;
+    errBox.classList.add("show");
+  }
+  function clearErr() {
+    errBox.textContent = "";
+    errBox.classList.remove("show");
+  }
+  function saveLast(obj) {
+    try { localStorage.setItem(LAST_KEY, JSON.stringify(obj)); } catch (_) {}
+  }
+  function loadLast() {
+    try {
+      const r = localStorage.getItem(LAST_KEY);
+      return r ? JSON.parse(r) : null;
+    } catch (_) { return null; }
+  }
+  function renderStatus(status) {
+    if (!currentRes) return;
+    currentRes.status = status;
+    saveLast(currentRes);
+
+    const badgeText = status === "approved"
+      ? "✅ 예약 확정!"
+      : status === "rejected"
+        ? "❌ 거절 · 품절 안내"
+        : "⏳ 사장님 승인 대기 중";
+    statusBadge.className = "res-status-badge " + (status === "approved" ? "approved" : status === "rejected" ? "rejected" : "pending");
+    statusBadge.textContent = badgeText;
+
+    if (status === "approved") {
+      statusMsg.innerHTML = "사장님이 예약을 승인했어요!<br>선택하신 픽업 시간에 맞춰 오시면 됩니다.";
+    } else if (status === "rejected") {
+      statusMsg.innerHTML = "죄송합니다. 해당 시간·메뉴는<br>예약이 어렵습니다. 다른 시간으로 다시 예약해 주세요.";
+    } else {
+      statusMsg.innerHTML = "예약이 사장님께 바로 전송되었어요!<br>승인되면 이 화면이 자동으로 바뀝니다.";
+    }
+
+    summaryBox.innerHTML =
+      "<div><strong>연락처(뒷자리):</strong> " + esc(currentRes.last4) + "</div>" +
+      "<div><strong>예약 시간:</strong> " + esc(currentRes.time) + "</div>" +
+      "<div><strong>메뉴:</strong> " + esc(currentRes.menu) + "</div>";
+
+    if (lastPill && lastText) {
+      lastText.textContent = badgeText + " · " + currentRes.time + " (" + currentRes.menu + ")";
+      lastPill.classList.add("show");
+    }
+  }
+  function showFormMode() {
+    form.style.display = "block";
+    statusCard.classList.remove("show");
+    clearErr();
+  }
+  function showStatusMode() {
+    form.style.display = "none";
+    statusCard.classList.add("show");
+  }
+  function openModal(mode) {
+    if (mode === "status" && currentRes) {
+      showStatusMode();
+      renderStatus(currentRes.status || "pending");
+      startPolling();
+    } else {
+      showFormMode();
+    }
+    backdrop.classList.add("open");
+  }
+  function closeModal() {
+    backdrop.classList.remove("open");
+  }
+
+  async function checkStatus() {
+    if (!currentRes || !currentRes.id) return;
+    try {
+      const url = `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${encodeURIComponent(currentRes.id)}&select=id,status`;
+      const r = await fetch(url, {
+        headers: {
+          "apikey": SUPABASE_ANON_KEY,
+          "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
+        }
+      });
+      if (!r.ok) return;
+      const rows = await r.json();
+      if (Array.isArray(rows) && rows[0] && rows[0].status) {
+        renderStatus(rows[0].status);
+      }
+    } catch (_) {}
+  }
+  function startPolling() {
+    if (pollTimer) clearInterval(pollTimer);
+    checkStatus();
+    pollTimer = setInterval(checkStatus, 8000);
+  }
+  async function notifyOwner(last4, time, menu) {
+    try {
+      await fetch("https://ntfy.sh", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          topic: NTFY_TOPIC,
+          title: "돈키오돈까스 새 예약 도착!",
+          message: `[${time}] 손님(${last4}) · ${menu}`,
+          priority: 5,
+          click: ADMIN_URL
+        })
+      });
+    } catch (_) {}
+  }
+
+  openTop.addEventListener("click", () => openModal("form"));
+  openBottom.addEventListener("click", () => openModal("form"));
+  closeBtn.addEventListener("click", closeModal);
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop) closeModal();
+  });
+  newBtn.addEventListener("click", () => openModal("form"));
+  lastPill.addEventListener("click", () => openModal("status"));
+
+  document.querySelectorAll("#resTimeChips .res-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      timeInput.value = btn.dataset.time;
+      document.querySelectorAll("#resTimeChips .res-chip").forEach((b) => b.classList.toggle("active", b === btn));
+    });
+  });
+  document.querySelectorAll("#resMenuChips .res-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const m = btn.dataset.menu;
+      const cur = menuInput.value.trim();
+      menuInput.value = cur ? `${cur}, ${m} 1개` : `${m} 1개`;
+      menuInput.focus();
+    });
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearErr();
+    const rawPhone = phoneInput.value.trim();
+    const last4 = getLast4(rawPhone);
+    const time = timeInput.value.trim();
+    const menu = menuInput.value.trim();
+
+    if (!last4 || last4.length < 4) {
+      showErr("손님 연락처(최소 뒷자리 4자리)를 입력해 주세요.");
+      phoneInput.focus();
+      return;
+    }
+    if (!time) {
+      showErr("예약 시간을 입력하거나 선택해 주세요.");
+      timeInput.focus();
+      return;
+    }
+    if (!menu) {
+      showErr("주문하실 메뉴를 입력해 주세요.");
+      menuInput.focus();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "예약 전송 중…";
+    try {
+      const payload = {
+        author: `손님(${last4})`,
+        body: `[예약 ${time} | ${last4}] ${menu}`,
+        color: "order",
+        status: "pending",
+        pin_hash: `res_${last4}`
+      };
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}`, {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_ANON_KEY,
+          "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+          "Content-Type": "application/json",
+          "Prefer": "return=representation"
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!r.ok) {
+        throw new Error(`HTTP ${r.status}`);
+      }
+      const rows = await r.json();
+      const inserted = Array.isArray(rows) ? rows[0] : rows;
+      currentRes = {
+        id: inserted && inserted.id,
+        last4,
+        time,
+        menu,
+        status: "pending"
+      };
+      saveLast(currentRes);
+      notifyOwner(last4, time, menu);
+      form.reset();
+      document.querySelectorAll("#resTimeChips .res-chip").forEach((b) => b.classList.remove("active"));
+      showStatusMode();
+      renderStatus("pending");
+      startPolling();
+    } catch (err) {
+      showErr("예약 전송 중 오류가 발생했어요. 잠시 후 다시 시도해 주세요.");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "⏰ 예약하기";
+    }
+  });
+
+  const saved = loadLast();
+  if (saved && saved.id) {
+    currentRes = saved;
+    renderStatus(saved.status || "pending");
+    startPolling();
+  }
+})();
+</script>
 </body>
 </html>
