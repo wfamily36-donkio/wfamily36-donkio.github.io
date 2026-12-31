@@ -622,6 +622,31 @@
     color: #a84810;
     white-space: nowrap;
   }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    width: fit-content;
+  }
+  .status-pending {
+    background: #fff3d1;
+    color: #9a5b00;
+    border: 1px solid #f0cf7b;
+  }
+  .status-approved {
+    background: #e3f9ec;
+    color: #157347;
+    border: 1px solid #8fd8b0;
+  }
+  .status-rejected {
+    background: #fde8e8;
+    color: #b42318;
+    border: 1px solid #f3b4b0;
+  }
   .note-author {
     font-size: 14px;
     font-weight: 800;
@@ -994,7 +1019,15 @@
 const SUPABASE_URL = "https://mhndfneqpalzqysddwui.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_xsWpcrViQymMjTGojedSBA_3puuMr8G";
 const TABLE_NAME = "tonkatsu_notes";
+const NTFY_TOPIC = "donkio-8a1850dfa06b";
+const ADMIN_URL = "https://wfamily36-donkio.github.io/admin-8a1850dfa06b.html";
 // =====================================================================
+
+const STATUS_META = {
+  pending:  { label: "⏳ 승인 대기 중", cls: "status-pending" },
+  approved: { label: "✅ 주문 확정!",   cls: "status-approved" },
+  rejected: { label: "❌ 거절·품절",    cls: "status-rejected" }
+};
 
 const IS_REMOTE = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 const LOCAL_KEY = "donkio_demo_notes_v1";
@@ -1070,17 +1103,42 @@ function sbHeaders(extra = {}) {
   }, extra);
 }
 
-async function loadNotes() {
+async function notifyOwner(author, body) {
+  if (!NTFY_TOPIC) return;
+  try {
+    await fetch("https://ntfy.sh", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        topic: NTFY_TOPIC,
+        title: "🚚 돈키오 새 시간 예약!",
+        message: `${author}: ${body}`,
+        priority: 4,
+        tags: ["bell", "fork_and_knife"],
+        click: ADMIN_URL
+      })
+    });
+  } catch {}
+}
+
+async function loadNotes(silent = false) {
   if (IS_REMOTE) {
     try {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?select=id,author,body,color,likes,pin_hash,created_at&order=created_at.desc&limit=100`, {
+      let res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?select=id,author,body,color,likes,pin_hash,status,created_at&order=created_at.desc&limit=100`, {
         headers: sbHeaders()
       });
+      if (!res.ok) {
+        res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?select=id,author,body,color,likes,pin_hash,created_at&order=created_at.desc&limit=100`, {
+          headers: sbHeaders()
+        });
+      }
       if (!res.ok) throw new Error("load failed");
       notes = await res.json();
     } catch (e) {
-      showToast("글을 불러오지 못했어요. 잠시 후 다시 열어 주세요.", "err");
-      notes = [];
+      if (!silent) {
+        showToast("글을 불러오지 못했어요. 잠시 후 다시 열어 주세요.", "err");
+        notes = [];
+      }
     }
   } else {
     try {
@@ -1126,6 +1184,8 @@ function renderNotes() {
   notesGrid.innerHTML = list.map(n => {
     const key = CAT_META[n.color] ? n.color : "order";
     const meta = CAT_META[key];
+    const stKey = STATUS_META[n.status] ? n.status : "pending";
+    const stMeta = STATUS_META[stKey];
     const canDel = Boolean(n.pin_hash);
     const delOpen = openDelId === String(n.id);
     return `
@@ -1137,6 +1197,7 @@ function renderNotes() {
           </div>
           <span class="note-time">${escapeHtml(fmtTime(n.created_at))}</span>
         </div>
+        ${key === "order" ? `<span class="status-pill ${stMeta.cls}">${stMeta.label}</span>` : ""}
         <div class="note-body">${escapeHtml(n.body)}</div>
         <div class="note-foot">
           <button type="button" class="heart-btn" data-act="like">❤️ ${Number(n.likes || 0)}</button>
@@ -1216,14 +1277,23 @@ submitBtn.addEventListener("click", async () => {
   try {
     const pinHash = await hashPin(pin);
     if (IS_REMOTE) {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}`, {
+      let res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}`, {
         method: "POST",
         headers: sbHeaders({ "Prefer": "return=representation" }),
-        body: JSON.stringify({ author, body, color: selectedCat, likes: 0, pin_hash: pinHash })
+        body: JSON.stringify({ author, body, color: selectedCat, likes: 0, pin_hash: pinHash, status: "pending" })
       });
+      if (!res.ok) {
+        res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}`, {
+          method: "POST",
+          headers: sbHeaders({ "Prefer": "return=representation" }),
+          body: JSON.stringify({ author, body, color: selectedCat, likes: 0, pin_hash: pinHash })
+        });
+      }
       if (!res.ok) throw new Error("insert failed");
       const [created] = await res.json();
+      if (created && !created.status) created.status = "pending";
       notes.unshift(created);
+      if (selectedCat === "order") notifyOwner(author, body);
     } else {
       notes.unshift({
         id: "n-" + Date.now(),
@@ -1231,6 +1301,7 @@ submitBtn.addEventListener("click", async () => {
         body,
         color: selectedCat,
         likes: 0,
+        status: "pending",
         pin_hash: pinHash,
         created_at: new Date().toISOString()
       });
@@ -1242,7 +1313,7 @@ submitBtn.addEventListener("click", async () => {
     activeFilter = "all";
     document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
     renderNotes();
-    showToast(selectedCat === "order" ? "시간 예약 글을 남겼어요! 감사합니다 😊" : "소중한 글을 남겼어요! 감사합니다 😊");
+    showToast(selectedCat === "order" ? "예약 접수 완료! 사장님 승인 후 '주문 확정!'으로 바뀌어요 😊" : "소중한 글을 남겼어요! 감사합니다 😊");
   } catch (e) {
     showToast("저장에 실패했어요. 잠시 후 다시 시도해 주세요.", "err");
   } finally {
@@ -1304,6 +1375,9 @@ notesGrid.addEventListener("click", async (e) => {
 });
 
 loadNotes();
+setInterval(() => {
+  if (IS_REMOTE && !document.hidden && openDelId === null) loadNotes(true);
+}, 10000);
 </script>
 </body>
 </html>
