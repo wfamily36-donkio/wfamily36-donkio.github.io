@@ -1195,6 +1195,12 @@
   .res-status-badge.pending { background: #fff3cd; color: #9a5b00; border: 1px solid #f5d67b; }
   .res-status-badge.approved { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
   .res-status-badge.rejected { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  @keyframes resPopGlow {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.45); }
+    50% { transform: scale(1.04); box-shadow: 0 0 0 12px rgba(22, 163, 74, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+  }
+  .res-flash { animation: resPopGlow 0.7s ease 2; }
   .res-summary-box {
     background: #fff7e8;
     border: 1px solid #eedcb9;
@@ -1498,6 +1504,36 @@
 
   let pollTimer = null;
   let currentRes = null;
+  let lastNotifiedStatus = null;
+
+  function playStatusAlert(status) {
+    try {
+      if (navigator.vibrate) {
+        navigator.vibrate(status === "approved" ? [140, 80, 180] : [220, 100, 220, 100, 220]);
+      }
+    } catch (_) {}
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const notes = status === "approved" ? [523.25, 659.25, 783.99, 1046.5] : [440, 349.23];
+      let t = ctx.currentTime;
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.28, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.36);
+        t += (idx === notes.length - 1 ? 0.36 : 0.16);
+      });
+    } catch (_) {}
+  }
 
   function esc(s) {
     return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -1523,10 +1559,19 @@
       return r ? JSON.parse(r) : null;
     } catch (_) { return null; }
   }
-  function renderStatus(status) {
+  function renderStatus(status, fromPoll) {
     if (!currentRes) return;
+    const prev = currentRes.status;
     currentRes.status = status;
     saveLast(currentRes);
+
+    if (fromPoll && prev === "pending" && status !== "pending" && lastNotifiedStatus !== `${currentRes.id}:${status}`) {
+      lastNotifiedStatus = `${currentRes.id}:${status}`;
+      playStatusAlert(status);
+      statusBadge.classList.remove("res-flash");
+      void statusBadge.offsetWidth;
+      statusBadge.classList.add("res-flash");
+    }
 
     const badgeText = status === "approved"
       ? "✅ 예약 확정!"
@@ -1598,7 +1643,7 @@
       if (!r.ok) return;
       const rows = await r.json();
       if (Array.isArray(rows) && rows[0] && rows[0].status) {
-        renderStatus(rows[0].status);
+        renderStatus(rows[0].status, true);
       }
     } catch (_) {}
   }
