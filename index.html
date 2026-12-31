@@ -1391,6 +1391,7 @@
         예약이 사장님께 바로 전송되었어요!<br>승인되면 이 화면이 자동으로 바뀝니다.
       </div>
       <div class="res-summary-box" id="resSummaryBox"></div>
+      <a href="tel:01028257793" id="resCallOwnerBtn" style="display:none;align-items:center;justify-content:center;gap:6px;text-decoration:none;background:#16a34a;color:#ffffff;font-size:15.5px;font-weight:800;min-height:48px;border-radius:14px;box-shadow:0 8px 18px rgba(22,163,74,0.24);">📞 전화 걸기 (010-2825-7793)</a>
       <div style="font-size:12px;color:#7c6b54;">상태가 8초마다 자동으로 확인됩니다.</div>
       <button type="button" class="res-again-btn" id="resNewBtn">새 예약 작성하기</button>
     </div>
@@ -1420,6 +1421,7 @@
   const statusBadge = document.getElementById("resStatusBadge");
   const statusMsg = document.getElementById("resStatusMsg");
   const summaryBox = document.getElementById("resSummaryBox");
+  const callOwnerBtn = document.getElementById("resCallOwnerBtn");
   const newBtn = document.getElementById("resNewBtn");
   const lastPill = document.getElementById("resLastPill");
   const lastText = document.getElementById("resLastText");
@@ -1474,6 +1476,10 @@
       statusMsg.innerHTML = "죄송합니다. 해당 시간·메뉴는<br>예약이 어렵습니다. 다른 시간으로 다시 예약해 주세요.";
     } else {
       statusMsg.innerHTML = "예약이 사장님께 바로 전송되었어요!<br>승인되면 이 화면이 자동으로 바뀝니다.";
+    }
+
+    if (callOwnerBtn) {
+      callOwnerBtn.style.display = (status === "rejected" || status === "rejected_full") ? "flex" : "none";
     }
 
     summaryBox.innerHTML =
