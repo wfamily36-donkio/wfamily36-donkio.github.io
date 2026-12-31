@@ -285,6 +285,18 @@
   }
   .menu-panel-head.green { background: #36a43e; }
   .menu-panel-head.orange { background: #eb5e1e; }
+  .menu-panel-head.blue { background: #1e6fb8; }
+  .side-note-bar {
+    background: var(--fill);
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-top: 1px solid var(--line);
+  }
   .menu-panel-head span.sub {
     font-family: "Pretendard", sans-serif;
     font-size: 11.5px;
@@ -863,6 +875,39 @@
           <span class="price-val"><s>17,500</s><strong>15,000원</strong></span>
         </button>
       </div>
+    </div>
+
+    <div class="menu-panel">
+      <div class="menu-panel-head blue">
+        <span>사이드 메뉴 · 생선까스</span>
+        <span class="sub">명태 사용</span>
+      </div>
+      <div class="single-grid">
+        <div class="single-item">
+          <div class="single-name">생선까스 <small>(명태)</small></div>
+          <div class="price-opts">
+            <div class="price-chip">
+              <span class="qty-dot g">1장</span>
+              <span class="price-val"><strong>4,000원</strong></span>
+            </div>
+            <div class="price-chip">
+              <span class="qty-dot b">4장</span>
+              <span class="price-val"><s>16,000</s><strong>14,000원</strong></span>
+            </div>
+          </div>
+        </div>
+        <div class="single-item" style="justify-content:center; gap:6px; padding:0;">
+          <button type="button" class="set-item" data-pick="A세트 (등심3+생선2) 1개">
+            <span class="set-left"><span class="set-num" style="background:#1e6fb8;color:#fff;">A</span><span class="set-name">등심3 + 생선2</span></span>
+            <span class="price-val"><strong>16,000원</strong></span>
+          </button>
+          <button type="button" class="set-item" style="border-top:1px solid var(--line);" data-pick="B세트 (치즈2+생선2) 1개">
+            <span class="set-left"><span class="set-num" style="background:#1e6fb8;color:#fff;">B</span><span class="set-name">치즈2 + 생선2</span></span>
+            <span class="price-val"><strong>16,000원</strong></span>
+          </button>
+        </div>
+      </div>
+      <div class="side-note-bar">🐟 생선 2장 이상 주문 시, 타르타르 소스 무료!</div>
     </div>
   </section>
 
