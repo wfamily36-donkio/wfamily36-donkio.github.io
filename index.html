@@ -1243,20 +1243,20 @@
     width: 6px;
     height: 6px;
     border-radius: 999px;
-    background: #fbbf24;
-    box-shadow: 0 0 0 2.5px rgba(251, 191, 36, 0.28);
+    background: #f97316;
+    box-shadow: 0 0 0 2.5px rgba(249, 115, 22, 0.22);
     display: inline-block;
     animation: dotPulse 1.8s ease-in-out infinite;
     flex-shrink: 0;
   }
   .market-stamp {
     flex-shrink: 0;
-    background: linear-gradient(155deg, #2b231b 0%, #1a1510 100%);
-    border: 1.5px solid #f5b82e;
+    background: linear-gradient(145deg, #ffffff 0%, #fff3d6 100%);
+    border: 1.5px solid #f59e0b;
     border-radius: 16px;
-    padding: 8px 14px 7px;
+    padding: 8px 13px 7px;
     text-align: center;
-    box-shadow: 0 8px 20px rgba(31, 26, 20, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 20px rgba(234, 88, 12, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     user-select: none;
     line-height: 1;
   }
@@ -1267,18 +1267,18 @@
     gap: 5px;
     font-family: "Pretendard", sans-serif;
     font-size: 11.5px;
-    font-weight: 700;
-    color: #fde68a;
-    letter-spacing: 0.02em;
+    font-weight: 800;
+    color: #b45309;
+    letter-spacing: 0.01em;
     margin-bottom: 4px;
     font-variant-numeric: tabular-nums;
   }
   .market-stamp-day {
     font-family: "Jua", "Pretendard", sans-serif;
-    font-size: 27px;
+    font-size: 23px;
     font-weight: 400;
-    color: #ffffff;
-    letter-spacing: 0.01em;
+    color: #2c2013;
+    letter-spacing: -0.01em;
     white-space: nowrap;
   }
 </style>
@@ -1298,7 +1298,7 @@
             <span class="market-live-dot" aria-hidden="true"></span>
             <span id="marketDateTop">1월 1일</span>
           </div>
-          <div id="marketDayBig" class="market-stamp-day">금요<span style="color:#fbbf24;">장</span></div>
+          <div id="marketDayBig" class="market-stamp-day">금요일 <span style="color:#ea580c;">장</span></div>
         </div>
       </div>
       <p style="margin-top:8px;">방금 튀겨낸 바삭한 돈가스를 기다림 없이 미리 예약해 보세요!</p>
@@ -1877,9 +1877,9 @@
   if (marketDateTop && marketDayBig) {
     const now = new Date();
     const kst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
-    const prefixes = ["일요", "월요", "화요", "수요", "목요", "금요", "토요"];
+    const prefixes = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
     marketDateTop.textContent = `${kst.getMonth() + 1}월 ${kst.getDate()}일`;
-    marketDayBig.innerHTML = `${prefixes[kst.getDay()]}<span style="color:#fbbf24;">장</span>`;
+    marketDayBig.innerHTML = `${prefixes[kst.getDay()]} <span style="color:#ea580c;">장</span>`;
   }
 
   // Tap any menu card on the menu board to open reservation popup pre-filled!
