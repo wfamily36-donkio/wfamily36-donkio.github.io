@@ -116,95 +116,29 @@
     flex-direction: column;
     gap: 10px;
   }
-  .chef-welcome {
+  .chef-stage {
     display: flex;
-    align-items: center;
-    gap: 11px;
-    margin-top: 4px;
-    padding: 8px 13px 8px 10px;
-    border-radius: 18px;
-    background: linear-gradient(135deg, #fffaf0 0%, #fff1cc 100%);
-    border: 1.5px solid #f7d58b;
-    box-shadow: 0 6px 16px rgba(180, 83, 9, 0.08);
-    cursor: pointer;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-    transition: transform 140ms ease;
-  }
-  .chef-welcome:active {
-    transform: scale(0.97);
-  }
-  .chef-avatar-box {
-    position: relative;
-    flex-shrink: 0;
-    width: 62px;
-    height: 62px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #ffe8ad 100%);
-    border: 2px solid #f59e0b;
-    display: flex;
-    align-items: flex-end;
     justify-content: center;
+    align-items: center;
+    margin: 4px auto 0;
+  }
+  .chef-video-frame {
+    width: 118px;
+    height: 148px;
+    border-radius: 22px;
     overflow: hidden;
-    box-shadow: inset 0 -4px 8px rgba(245, 158, 11, 0.14);
-  }
-  .chef-svg {
-    width: 58px;
-    height: 58px;
+    background: #fffaf0;
+    border: 1.5px solid #f5dfb2;
+    box-shadow: 0 8px 20px rgba(180, 83, 9, 0.12);
     display: block;
-    overflow: visible;
   }
-  .chef-upper {
-    transform-box: fill-box;
-    transform-origin: 50% 92%;
-    animation: chefBow 3.4s ease-in-out infinite;
-  }
-  .chef-welcome.bow-now .chef-upper {
-    animation: chefBowTap 0.9s ease-in-out 1;
-  }
-  .chef-sparkle {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: chefSparkle 3.4s ease-in-out infinite;
-  }
-  @keyframes chefBow {
-    0%, 18%   { transform: rotate(0deg) translateY(0px); }
-    38%, 56%  { transform: rotate(22deg) translateY(3px); }
-    74%, 100% { transform: rotate(0deg) translateY(0px); }
-  }
-  @keyframes chefBowTap {
-    0%   { transform: rotate(0deg) translateY(0px); }
-    35%  { transform: rotate(27deg) translateY(4px); }
-    60%  { transform: rotate(22deg) translateY(3px); }
-    100% { transform: rotate(0deg) translateY(0px); }
-  }
-  @keyframes chefSparkle {
-    0%, 30%, 66%, 100% { opacity: 0; transform: scale(0.5); }
-    42%, 52%           { opacity: 1; transform: scale(1.1); }
-  }
-  .chef-talk {
-    min-width: 0;
-    flex: 1;
-    text-align: left;
-  }
-  .chef-bubble-label {
-    display: inline-block;
-    font-family: "Jua", "Pretendard", sans-serif;
-    font-size: 16.5px;
-    line-height: 1.25;
-    color: #b45309;
-    margin-bottom: 3px;
-  }
-  .chef-talk p {
-    margin: 0 !important;
-    font-size: 12.8px !important;
-    line-height: 1.42 !important;
-    color: #5c4632 !important;
-    font-weight: 600;
-    word-break: keep-all;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .chef-upper, .chef-sparkle { animation: none !important; }
+  .chef-video-frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    display: block;
+    background: #fffaf0;
   }
   .hero-kicker {
     font-size: 12.5px;
@@ -1409,58 +1343,14 @@
           <div id="marketLoc" class="market-stamp-loc">후곡16단지</div>
         </div>
       </div>
-      <div class="chef-welcome" id="chefWelcome" role="button" tabindex="0" aria-label="인사하는 돈키오돈까스 사장님">
-        <div class="chef-avatar-box">
-          <svg class="chef-svg" viewBox="0 0 80 80" aria-hidden="true">
-            <!-- Legs / lower apron -->
-            <rect x="27" y="61" width="11" height="19" rx="5" fill="#4b3621"/>
-            <rect x="42" y="61" width="11" height="19" rx="5" fill="#4b3621"/>
-            <!-- Bowing upper body -->
-            <g class="chef-upper">
-              <!-- Arms -->
-              <path d="M22 46 Q14 52 17 59" stroke="#ffdfc4" stroke-width="6" stroke-linecap="round" fill="none"/>
-              <path d="M58 46 Q67 51 64 59" stroke="#ffdfc4" stroke-width="6" stroke-linecap="round" fill="none"/>
-              <!-- Tiny spatula in right hand -->
-              <rect x="61" y="42" width="3.2" height="16" rx="1.5" fill="#a16207"/>
-              <rect x="57.5" y="37" width="10" height="7" rx="2.5" fill="#d1d5db" stroke="#6b7280" stroke-width="1"/>
-              <!-- Torso (white chef shirt) -->
-              <rect x="22" y="41" width="36" height="26" rx="11" fill="#ffffff" stroke="#e5d5bc" stroke-width="1.5"/>
-              <!-- Brown apron -->
-              <path d="M26 44 L54 44 L56 67 L24 67 Z" rx="6" fill="#92400e"/>
-              <path d="M31 41 L31 46 M49 41 L49 46" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
-              <!-- Golden tonkatsu emblem on apron -->
-              <ellipse cx="40" cy="56" rx="8.5" ry="5.5" fill="#f59e0b" stroke="#fde68a" stroke-width="1.2"/>
-              <path d="M36 53 L35 59 M40 52 L39 60 M44 53 L43 59" stroke="#92400e" stroke-width="1.1" stroke-linecap="round"/>
-              <!-- Head -->
-              <circle cx="40" cy="29" r="16.5" fill="#ffdfc4" stroke="#f0c3a0" stroke-width="1"/>
-              <!-- Hair peeking -->
-              <path d="M24 27 Q25 18 33 17 Q40 16 47 17 Q55 18 56 27 Q52 21 40 21 Q28 21 24 27 Z" fill="#3b2614"/>
-              <!-- Rosy cheeks -->
-              <ellipse cx="30.5" cy="33.5" rx="3.4" ry="2" fill="#fca5a5" opacity="0.75"/>
-              <ellipse cx="49.5" cy="33.5" rx="3.4" ry="2" fill="#fca5a5" opacity="0.75"/>
-              <!-- Happy smiling eyes -->
-              <path d="M30.5 29 Q33.2 26 36 29" stroke="#3b2614" stroke-width="2.1" stroke-linecap="round" fill="none"/>
-              <path d="M44 29 Q46.8 26 49.5 29" stroke="#3b2614" stroke-width="2.1" stroke-linecap="round" fill="none"/>
-              <!-- Warm smile -->
-              <path d="M35.5 35.2 Q40 39.2 44.5 35.2" stroke="#9a3412" stroke-width="2" stroke-linecap="round" fill="none"/>
-              <!-- White puffy chef hat -->
-              <g>
-                <circle cx="30" cy="14" r="6.5" fill="#ffffff" stroke="#e5d5bc" stroke-width="1"/>
-                <circle cx="40" cy="10.5" r="8" fill="#ffffff" stroke="#e5d5bc" stroke-width="1"/>
-                <circle cx="50" cy="14" r="6.5" fill="#ffffff" stroke="#e5d5bc" stroke-width="1"/>
-                <rect x="26" y="14" width="28" height="9" rx="3.5" fill="#ffffff" stroke="#e5d5bc" stroke-width="1"/>
-                <rect x="26" y="19.5" width="28" height="3.2" rx="1.6" fill="#f59e0b"/>
-              </g>
-            </g>
-            <!-- Cute bow sparkle -->
-            <path class="chef-sparkle" d="M68 18 L69.6 22.4 L74 24 L69.6 25.6 L68 30 L66.4 25.6 L62 24 L66.4 22.4 Z" fill="#f59e0b"/>
-          </svg>
-        </div>
-        <div class="chef-talk">
-          <div class="chef-bubble-label" id="chefGreetLabel">어서 오세요! 😊</div>
-          <p>방금 튀겨낸 바삭한 돈가스를 기다림 없이 미리 예약해 보세요!</p>
+      <div class="chef-stage">
+        <div class="chef-video-frame" aria-label="정중하게 인사하는 돈키오돈까스 사장님 캐릭터">
+          <video autoplay loop muted playsinline preload="auto" poster="chef-mascot.jpg">
+            <source src="chef-bow.mp4" type="video/mp4">
+          </video>
         </div>
       </div>
+      <p style="margin-top:6px;word-break:keep-all;line-height:1.45;">방금 튀겨낸 바삭한 돈가스를 기다림 없이 미리 예약해 보세요!</p>
     </div>
   </header>
 
@@ -2120,30 +2010,5 @@
       });
     })();
   </script>
-<script>
-(function () {
-  var chef = document.getElementById("chefWelcome");
-  var label = document.getElementById("chefGreetLabel");
-  if (!chef || !label) return;
-  var msgs = [
-    "어서 오세요! 😊",
-    "오늘도 바삭하게 튀겨드릴게요! 🍖",
-    "기다리실 필요 없이 미리 예약하세요!",
-    "찾아주셔서 정말 감사합니다! 🙏"
-  ];
-  var idx = 0;
-  function greet() {
-    idx = (idx + 1) % msgs.length;
-    label.textContent = msgs[idx];
-    chef.classList.remove("bow-now");
-    void chef.offsetWidth;
-    chef.classList.add("bow-now");
-  }
-  chef.addEventListener("click", greet);
-  chef.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); greet(); }
-  });
-})();
-</script>
 </body>
 </html>
