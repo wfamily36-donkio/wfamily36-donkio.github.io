@@ -116,23 +116,21 @@
     flex-direction: column;
     gap: 10px;
   }
-  .chef-stage {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 4px auto 0;
-  }
-  .chef-video-frame {
-    width: 118px;
-    height: 148px;
-    border-radius: 22px;
+  .chef-overlay {
+    position: absolute;
+    right: 10px;
+    bottom: 8px;
+    width: clamp(78px, 21vw, 96px);
+    height: clamp(98px, 26vw, 120px);
+    border-radius: 18px;
     overflow: hidden;
     background: #fffaf0;
-    border: 1.5px solid #f5dfb2;
-    box-shadow: 0 8px 20px rgba(180, 83, 9, 0.12);
-    display: block;
+    border: 2.5px solid #fffdf8;
+    box-shadow: 0 8px 20px rgba(44, 32, 19, 0.28);
+    z-index: 3;
+    pointer-events: none;
   }
-  .chef-video-frame video {
+  .chef-overlay video {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -1327,6 +1325,11 @@
   <header class="hero">
     <div class="hero-img-wrap">
       <img src="truck.jpg" alt="돈키오돈까스 노란 푸드트럭">
+      <div class="chef-overlay" aria-label="정중하게 인사하는 돈키오돈까스 사장님 캐릭터">
+        <video autoplay loop muted playsinline preload="auto" poster="chef-mascot.jpg">
+          <source src="chef-bow.mp4" type="video/mp4">
+        </video>
+      </div>
     </div>
     <div class="hero-body">
       <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap;">
@@ -1343,14 +1346,7 @@
           <div id="marketLoc" class="market-stamp-loc">후곡16단지</div>
         </div>
       </div>
-      <div class="chef-stage">
-        <div class="chef-video-frame" aria-label="정중하게 인사하는 돈키오돈까스 사장님 캐릭터">
-          <video autoplay loop muted playsinline preload="auto" poster="chef-mascot.jpg">
-            <source src="chef-bow.mp4" type="video/mp4">
-          </video>
-        </div>
-      </div>
-      <p style="margin-top:6px;word-break:keep-all;line-height:1.45;">방금 튀겨낸 바삭한 돈가스를 기다림 없이 미리 예약해 보세요!</p>
+      <p style="margin-top:10px;word-break:keep-all;line-height:1.45;">방금 튀겨낸 바삭한 돈가스를 기다림 없이 미리 예약해 보세요!</p>
     </div>
   </header>
 
