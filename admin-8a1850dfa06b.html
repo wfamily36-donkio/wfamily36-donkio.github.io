@@ -443,6 +443,131 @@
     text-decoration: none;
     padding: 10px;
   }
+
+  /* Previous days collapsible archive */
+  .prev-section {
+    margin-top: 6px;
+  }
+  .prev-toggle {
+    width: 100%;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    min-height: 50px;
+    padding: 0 16px;
+    border-radius: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+    transition: transform 100ms ease, background 150ms ease;
+  }
+  .prev-toggle:active { transform: scale(0.985); }
+  .prev-toggle-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .prev-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-sub);
+    color: var(--ink-sub);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+  }
+  .prev-arrow {
+    font-size: 13px;
+    color: var(--ink-sub);
+    transition: transform 180ms ease;
+  }
+  .prev-toggle[aria-expanded="true"] .prev-arrow {
+    transform: rotate(180deg);
+  }
+  .prev-body {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .prev-day {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .prev-day-head {
+    list-style: none;
+    cursor: pointer;
+    padding: 13px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--surface-sub);
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .prev-day-head::-webkit-details-marker { display: none; }
+  .prev-day-meta {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-sub);
+    font-variant-numeric: tabular-nums;
+  }
+  .prev-day-list {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .prev-card {
+    background: #fcfaf6;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .prev-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .prev-card-menu {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.4;
+    word-break: break-word;
+  }
+  .prev-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--ink-sub);
+    font-weight: 700;
+  }
+  .prev-tel {
+    color: var(--ink-sub);
+    text-decoration: none;
+  }
 </style>
 </head>
 <body>
@@ -483,6 +608,17 @@
   </div>
 
   <section class="list" id="list"></section>
+
+  <section class="prev-section" id="prevSection" hidden>
+    <button type="button" class="prev-toggle" id="prevToggle" aria-expanded="false">
+      <span class="prev-toggle-left">
+        <span>🕘 이전 주문 내역</span>
+        <span class="prev-count" id="prevCount">0건</span>
+      </span>
+      <span class="prev-arrow" aria-hidden="true">▾</span>
+    </button>
+    <div class="prev-body" id="prevBody" hidden></div>
+  </section>
 
   <a class="foot-link" href="https://wfamily36-donkio.github.io/">← 손님용 홈페이지 열기</a>
 </main>
@@ -540,6 +676,55 @@ function buildSmsUrl(phone, status, bodyText) {
 
 let rows = [];
 let filter = "pending";
+let prevExpanded = false;
+const openPrevDays = new Set();
+
+function kstDateKey(iso) {
+  const d = iso ? new Date(iso) : new Date();
+  if (isNaN(d.getTime())) return "";
+  return new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Asia/Seoul",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(d);
+}
+function kstTodayKey() {
+  return kstDateKey(new Date());
+}
+function kstYesterdayKey() {
+  const d = new Date(Date.now() - 86400000);
+  return kstDateKey(d);
+}
+function fmtDateLabel(dateKey) {
+  if (!dateKey) return "";
+  const [y, m, day] = dateKey.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, day, 12, 0, 0));
+  const wNames = ["일", "월", "화", "수", "목", "금", "토"];
+  const w = wNames[dt.getUTCDay()];
+  const base = `${m}월 ${day}일 (${w})`;
+  if (dateKey === kstTodayKey()) return `오늘 · ${base}`;
+  if (dateKey === kstYesterdayKey()) return `어제 · ${base}`;
+  return base;
+}
+function splitRowsByDay() {
+  const todayKey = kstTodayKey();
+  const todayRows = [];
+  const prevRows = [];
+  rows.forEach(r => {
+    const dk = kstDateKey(r.created_at);
+    if (!dk || dk === todayKey) todayRows.push(r);
+    else prevRows.push(r);
+  });
+  return { todayKey, todayRows, prevRows };
+}
+function getFilteredTodayList(todayRows) {
+  const orders = todayRows.filter(r => (r.color || "order") === "order");
+  if (filter === "pending") return orders.filter(r => (r.status || "pending") === "pending");
+  if (filter === "approved") return orders.filter(r => r.status === "approved");
+  if (filter === "rejected") return orders.filter(r => isRejected(r.status));
+  return todayRows;
+}
 
 function sbHeaders(extra = {}) {
   return Object.assign({
@@ -571,7 +756,7 @@ function showToast(msg, type = "ok") {
 
 async function load(silent = false) {
   try {
-    let res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?select=id,author,body,color,likes,status,created_at&order=created_at.desc&limit=100`, {
+    let res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?select=id,author,body,color,likes,status,created_at&order=created_at.desc&limit=200`, {
       headers: sbHeaders()
     });
     if (!res.ok) {
@@ -586,8 +771,9 @@ async function load(silent = false) {
     const loaded = await res.json();
     rows = Array.isArray(loaded) ? loaded.filter(r => r && r.status !== "deleted") : [];
     const now = new Date();
+    const todayShort = fmtDateLabel(kstTodayKey());
     document.getElementById("lastCheck").textContent =
-      `5초 자동 갱신 · ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}:${String(now.getSeconds()).padStart(2,"0")}`;
+      `${todayShort} · 5초 갱신 (${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}:${String(now.getSeconds()).padStart(2,"0")})`;
     render();
   } catch {
     if (!silent) showToast("네트워크 오류로 불러오지 못했어요.", "err");
@@ -603,7 +789,8 @@ function setFilter(f) {
 }
 
 function render() {
-  const orders = rows.filter(r => (r.color || "order") === "order");
+  const { todayRows, prevRows } = splitRowsByDay();
+  const orders = todayRows.filter(r => (r.color || "order") === "order");
   const cP = orders.filter(r => (r.status || "pending") === "pending").length;
   const cA = orders.filter(r => r.status === "approved").length;
   const cR = orders.filter(r => isRejected(r.status)).length;
@@ -611,64 +798,129 @@ function render() {
   document.getElementById("cntA").textContent = cA;
   document.getElementById("cntR").textContent = cR;
 
-  let list = rows;
-  if (filter === "pending") list = orders.filter(r => (r.status || "pending") === "pending");
-  else if (filter === "approved") list = orders.filter(r => r.status === "approved");
-  else if (filter === "rejected") list = orders.filter(r => isRejected(r.status));
+  const list = getFilteredTodayList(todayRows);
 
   const el = document.getElementById("list");
   if (!list.length) {
-    el.innerHTML = `<div class="empty">${filter === "pending" ? "현재 승인 대기 중인 주문이 없어요 😊" : "표시할 내역이 없어요."}</div>`;
-    return;
+    el.innerHTML = `<div class="empty">${filter === "pending" ? "오늘 승인 대기 중인 주문이 없어요 😊" : "오늘 표시할 내역이 없어요."}</div>`;
+  } else {
+    el.innerHTML = list.map(r => {
+      const isOrder = (r.color || "order") === "order";
+      const statusKey = r.status || "pending";
+      const st = ST_LABEL[statusKey] || ST_LABEL.pending;
+      const phone = extractPhone(r);
+      const prettyPhone = phone ? formatPhonePretty(phone) : "";
+      const telHref = phone ? `tel:${phone.replace(/[^0-9]/g, "")}` : "";
+      const parsed = parseOrderBody(r.body);
+      const cardCls = isOrder && statusKey === "pending" ? "pending" : (isOrder && statusKey === "approved" ? "approved" : "");
+      const smsLabel = statusKey === "rejected_full" ? "마감 문자" : statusKey === "rejected" ? "거절 문자" : "확정 문자";
+      return `
+        <article class="card ${cardCls}" data-id="${escapeHtml(r.id)}">
+          <div class="card-top">
+            <div class="card-badges">
+              ${parsed.pickupTime ? `<span class="pickup-badge">⏰ ${escapeHtml(parsed.pickupTime)}</span>` : `<span class="cat-tag">${CAT_LABEL[r.color] || "시간 예약"}</span>`}
+              ${isOrder ? `<span class="status-pill ${st.cls}">${st.text}</span>` : ""}
+            </div>
+            <span class="time-created">${escapeHtml(fmtTime(r.created_at))}</span>
+          </div>
+
+          <div class="order-box">
+            <div class="order-menu">${escapeHtml(parsed.menu)}</div>
+            <div class="order-meta">손님: ${escapeHtml(prettyPhone || r.author)}</div>
+          </div>
+
+          ${phone ? `<div class="contact-row">
+            <a class="contact-btn contact-tel" href="${escapeHtml(telHref)}">📞 ${escapeHtml(prettyPhone)}</a>
+            <a class="contact-btn contact-sms" href="${escapeHtml(buildSmsUrl(phone, (statusKey === "approved" || isRejected(statusKey)) ? statusKey : "approved", r.body))}">💬 ${smsLabel}</a>
+          </div>` : ""}
+
+          ${isOrder ? `
+            <div class="action-group">
+              <div class="action-row">
+                <button type="button" class="btn btn-approve-main" data-status="approved" data-sms="1">✅ 승인 + 문자</button>
+                <button type="button" class="btn btn-approve-soft" data-status="approved">승인만</button>
+              </div>
+              <div class="action-row even">
+                <button type="button" class="btn btn-full" data-status="rejected_full" data-sms="1">📞 예약 마감 (문자)</button>
+                <button type="button" class="btn btn-reject" data-status="rejected" data-sms="1">❌ 거절 · 품절</button>
+              </div>
+              <div class="action-foot">
+                <button type="button" class="btn-ghost" data-status="pending">↩ 대기로 되돌리기</button>
+                <button type="button" class="btn-del" data-action="delete">🗑 삭제</button>
+              </div>
+            </div>
+          ` : `<div class="action-foot"><span></span><button type="button" class="btn-del" data-action="delete">🗑 삭제</button></div>`}
+        </article>
+      `;
+    }).join("");
   }
 
-  el.innerHTML = list.map(r => {
-    const isOrder = (r.color || "order") === "order";
-    const statusKey = r.status || "pending";
-    const st = ST_LABEL[statusKey] || ST_LABEL.pending;
-    const phone = extractPhone(r);
-    const prettyPhone = phone ? formatPhonePretty(phone) : "";
-    const telHref = phone ? `tel:${phone.replace(/[^0-9]/g, "")}` : "";
-    const parsed = parseOrderBody(r.body);
-    const cardCls = isOrder && statusKey === "pending" ? "pending" : (isOrder && statusKey === "approved" ? "approved" : "");
-    const smsLabel = statusKey === "rejected_full" ? "마감 문자" : statusKey === "rejected" ? "거절 문자" : "확정 문자";
+  renderPrevious(prevRows);
+}
+
+function renderPrevious(prevRows) {
+  const section = document.getElementById("prevSection");
+  const toggle = document.getElementById("prevToggle");
+  const countEl = document.getElementById("prevCount");
+  const bodyEl = document.getElementById("prevBody");
+  if (!section || !toggle || !countEl || !bodyEl) return;
+
+  if (!prevRows.length) {
+    section.hidden = true;
+    return;
+  }
+  section.hidden = false;
+  countEl.textContent = `${prevRows.length}건`;
+  toggle.setAttribute("aria-expanded", prevExpanded ? "true" : "false");
+  bodyEl.hidden = !prevExpanded;
+
+  const grouped = new Map();
+  prevRows.forEach(r => {
+    const dk = kstDateKey(r.created_at) || "이전";
+    if (!grouped.has(dk)) grouped.set(dk, []);
+    grouped.get(dk).push(r);
+  });
+  const sortedDates = Array.from(grouped.keys()).sort((a, b) => b.localeCompare(a));
+  if (openPrevDays.size === 0 && sortedDates.length > 0) {
+    openPrevDays.add(sortedDates[0]);
+  }
+
+  bodyEl.innerHTML = sortedDates.map(dk => {
+    const dayItems = grouped.get(dk);
+    const isOpen = openPrevDays.has(dk);
     return `
-      <article class="card ${cardCls}" data-id="${escapeHtml(r.id)}">
-        <div class="card-top">
-          <div class="card-badges">
-            ${parsed.pickupTime ? `<span class="pickup-badge">⏰ ${escapeHtml(parsed.pickupTime)}</span>` : `<span class="cat-tag">${CAT_LABEL[r.color] || "시간 예약"}</span>`}
-            ${isOrder ? `<span class="status-pill ${st.cls}">${st.text}</span>` : ""}
-          </div>
-          <span class="time-created">${escapeHtml(fmtTime(r.created_at))}</span>
+      <details class="prev-day" data-date="${escapeHtml(dk)}" ${isOpen ? "open" : ""}>
+        <summary class="prev-day-head">
+          <span>${escapeHtml(fmtDateLabel(dk))}</span>
+          <span class="prev-day-meta">${dayItems.length}건 ▾</span>
+        </summary>
+        <div class="prev-day-list">
+          ${dayItems.map(r => {
+            const isOrder = (r.color || "order") === "order";
+            const statusKey = r.status || "pending";
+            const st = ST_LABEL[statusKey] || ST_LABEL.pending;
+            const phone = extractPhone(r);
+            const prettyPhone = phone ? formatPhonePretty(phone) : "";
+            const parsed = parseOrderBody(r.body);
+            return `
+              <article class="prev-card" data-id="${escapeHtml(r.id)}">
+                <div class="prev-card-top">
+                  <div class="card-badges">
+                    ${parsed.pickupTime ? `<span class="pickup-badge">⏰ ${escapeHtml(parsed.pickupTime)}</span>` : `<span class="cat-tag">${CAT_LABEL[r.color] || "시간 예약"}</span>`}
+                    ${isOrder ? `<span class="status-pill ${st.cls}">${st.text}</span>` : ""}
+                  </div>
+                  <span class="time-created">${escapeHtml(fmtTime(r.created_at))}</span>
+                </div>
+                <div class="prev-card-menu">${escapeHtml(parsed.menu)}</div>
+                <div class="prev-card-foot">
+                  ${phone ? `<a class="prev-tel" href="tel:${escapeHtml(phone.replace(/[^0-9]/g, ""))}">📞 ${escapeHtml(prettyPhone)}</a>` : `<span>${escapeHtml(r.author)}</span>`}
+                  <button type="button" class="btn-del" data-action="delete">🗑 삭제</button>
+                </div>
+              </article>
+            `;
+          }).join("")}
         </div>
-
-        <div class="order-box">
-          <div class="order-menu">${escapeHtml(parsed.menu)}</div>
-          <div class="order-meta">손님: ${escapeHtml(prettyPhone || r.author)}</div>
-        </div>
-
-        ${phone ? `<div class="contact-row">
-          <a class="contact-btn contact-tel" href="${escapeHtml(telHref)}">📞 ${escapeHtml(prettyPhone)}</a>
-          <a class="contact-btn contact-sms" href="${escapeHtml(buildSmsUrl(phone, (statusKey === "approved" || isRejected(statusKey)) ? statusKey : "approved", r.body))}">💬 ${smsLabel}</a>
-        </div>` : ""}
-
-        ${isOrder ? `
-          <div class="action-group">
-            <div class="action-row">
-              <button type="button" class="btn btn-approve-main" data-status="approved" data-sms="1">✅ 승인 + 문자</button>
-              <button type="button" class="btn btn-approve-soft" data-status="approved">승인만</button>
-            </div>
-            <div class="action-row even">
-              <button type="button" class="btn btn-full" data-status="rejected_full" data-sms="1">📞 예약 마감 (문자)</button>
-              <button type="button" class="btn btn-reject" data-status="rejected" data-sms="1">❌ 거절 · 품절</button>
-            </div>
-            <div class="action-foot">
-              <button type="button" class="btn-ghost" data-status="pending">↩ 대기로 되돌리기</button>
-              <button type="button" class="btn-del" data-action="delete">🗑 삭제</button>
-            </div>
-          </div>
-        ` : `<div class="action-foot"><span></span><button type="button" class="btn-del" data-action="delete">🗑 삭제</button></div>`}
-      </article>
+      </details>
     `;
   }).join("");
 }
@@ -772,15 +1024,81 @@ document.querySelectorAll("[data-filter]").forEach(el => {
 });
 document.getElementById("btnRefresh").addEventListener("click", () => load(false));
 
+document.getElementById("prevToggle").addEventListener("click", () => {
+  prevExpanded = !prevExpanded;
+  const toggle = document.getElementById("prevToggle");
+  const bodyEl = document.getElementById("prevBody");
+  toggle.setAttribute("aria-expanded", prevExpanded ? "true" : "false");
+  bodyEl.hidden = !prevExpanded;
+});
+
+document.getElementById("prevBody").addEventListener("toggle", (e) => {
+  const details = e.target;
+  if (!details || !details.classList || !details.classList.contains("prev-day")) return;
+  const dk = details.dataset.date;
+  if (!dk) return;
+  if (details.open) openPrevDays.add(dk);
+  else openPrevDays.delete(dk);
+}, true);
+
+document.getElementById("prevBody").addEventListener("click", async (e) => {
+  const delBtn = e.target.closest("button[data-action='delete']");
+  if (!delBtn) return;
+  const card = delBtn.closest(".prev-card");
+  if (!card) return;
+  if (delBtn.dataset.armed !== "1") {
+    delBtn.dataset.armed = "1";
+    delBtn.textContent = "삭제 확인?";
+    delBtn.style.background = "#dc2626";
+    delBtn.style.color = "#ffffff";
+    delBtn.style.borderColor = "#dc2626";
+    clearTimeout(delBtn._t);
+    delBtn._t = setTimeout(() => {
+      delBtn.dataset.armed = "";
+      delBtn.textContent = "🗑 삭제";
+      delBtn.style.background = "";
+      delBtn.style.color = "";
+      delBtn.style.borderColor = "";
+    }, 4000);
+    return;
+  }
+  const id = card.dataset.id;
+  delBtn.disabled = true;
+  try {
+    let okDeleted = false;
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${encodeURIComponent(id)}`, {
+      method: "DELETE",
+      headers: sbHeaders({ "Prefer": "return=representation" })
+    });
+    if (res.ok) {
+      const deleted = await res.json().catch(() => []);
+      if (Array.isArray(deleted) && deleted.length > 0) okDeleted = true;
+    }
+    if (!okDeleted) {
+      const pRes = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${encodeURIComponent(id)}`, {
+        method: "PATCH",
+        headers: sbHeaders({ "Prefer": "return=representation" }),
+        body: JSON.stringify({ status: "deleted" })
+      });
+      if (!pRes.ok) throw new Error("soft delete failed");
+      const patched = await pRes.json().catch(() => []);
+      if (!Array.isArray(patched) || patched.length === 0) throw new Error("no rows updated");
+    }
+    rows = rows.filter(x => String(x.id) !== String(id));
+    render();
+    showToast("이전 항목을 삭제했어요 🗑", "ok");
+  } catch {
+    showToast("삭제에 실패했어요. 다시 눌러 주세요.", "err");
+    delBtn.disabled = false;
+  }
+});
+
 const btnDeleteAll = document.getElementById("btnDeleteAll");
 btnDeleteAll.addEventListener("click", async () => {
-  const orders = rows.filter(r => (r.color || "order") === "order");
-  let list = rows;
-  if (filter === "pending") list = orders.filter(r => (r.status || "pending") === "pending");
-  else if (filter === "approved") list = orders.filter(r => r.status === "approved");
-  else if (filter === "rejected") list = orders.filter(r => isRejected(r.status));
+  const { todayRows } = splitRowsByDay();
+  const list = getFilteredTodayList(todayRows);
   if (!list.length) {
-    showToast("삭제할 항목이 없어요.", "err");
+    showToast("오늘 삭제할 항목이 없어요.", "err");
     return;
   }
   if (btnDeleteAll.dataset.armed !== "1") {
