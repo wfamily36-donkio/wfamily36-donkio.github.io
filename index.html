@@ -118,21 +118,24 @@
   }
   .chef-overlay {
     position: absolute;
-    right: 6px;
-    bottom: 2px;
-    width: clamp(86px, 24vw, 112px);
-    height: auto;
+    right: 8px;
+    bottom: 8px;
+    width: clamp(82px, 22vw, 102px);
+    height: clamp(82px, 22vw, 102px);
+    border-radius: 50%;
+    overflow: hidden;
+    background: #fffaf0;
+    border: 2.5px solid rgba(255, 253, 248, 0.95);
     z-index: 3;
     pointer-events: none;
-    background: transparent;
-    border: 0;
-    box-shadow: none;
   }
-  .chef-overlay img {
+  .chef-overlay video {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
     display: block;
-    background: transparent;
+    background: #fffaf0;
   }
   .hero-kicker {
     font-size: 12.5px;
@@ -1322,7 +1325,9 @@
     <div class="hero-img-wrap">
       <img src="truck.jpg" alt="돈키오돈까스 노란 푸드트럭">
       <div class="chef-overlay" aria-label="정중하게 인사하는 돈키오돈까스 사장님 캐릭터">
-        <img src="chef-bow-v3.webp" alt="정중하게 90도 인사하는 돈키오돈까스 사장님">
+        <video autoplay loop muted playsinline preload="auto" poster="chef-mascot.jpg">
+          <source src="chef-bow.mp4" type="video/mp4">
+        </video>
       </div>
     </div>
     <div class="hero-body">
