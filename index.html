@@ -1317,6 +1317,100 @@
     line-height: 1.15;
     white-space: nowrap;
   }
+
+  /* Hero bottom 3 quick buttons */
+  .quick-info-row {
+    display: grid;
+    grid-template-columns: 0.78fr 1fr 1.35fr;
+    gap: 6px;
+    margin: 10px 0 0;
+  }
+  .quick-info-btn {
+    min-height: 36px;
+    padding: 6px 4px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    background: rgba(255, 253, 248, 0.9);
+    color: #5c3415;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.2;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(120, 53, 15, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+    transition: transform 120ms ease, background 120ms ease;
+  }
+  .quick-info-btn:active {
+    transform: scale(0.96);
+    background: #fffdf8;
+  }
+  .info-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    background: rgba(34, 24, 16, 0.65);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .info-modal-backdrop.open { display: flex; }
+  .info-modal-sheet {
+    width: 100%;
+    max-width: 420px;
+    max-height: 82vh;
+    overflow-y: auto;
+    background: #fffdf9;
+    border-radius: 22px;
+    padding: 18px 18px 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    border: 1px solid #fed7aa;
+  }
+  .info-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .info-modal-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: #431407;
+  }
+  .info-modal-close {
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid #fdba74;
+    background: #fff7ed;
+    color: #9a3412;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .info-modal-body {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #4a3525;
+    word-break: keep-all;
+  }
+  .info-modal-photo {
+    width: 100%;
+    border-radius: 14px;
+    display: block;
+    margin-bottom: 10px;
+    border: 1px solid #fed7aa;
+  }
 </style>
 </head>
 <body>
@@ -1345,11 +1439,16 @@
           <div id="marketLoc" class="market-stamp-loc">후곡16단지</div>
         </div>
       </div>
-      <p style="margin-top:10px;word-break:keep-all;line-height:1.45;">방금 튀겨낸 바삭한 돈가스를 기다림 없이 미리 예약해 보세요!</p>
+      <nav class="quick-info-row" aria-label="돈키오돈까스 안내 버튼" style="margin-top:8px;">
+        <button type="button" class="quick-info-btn" data-info="intro">소개글</button>
+        <button type="button" class="quick-info-btn" data-info="photos">돈가스 사진</button>
+        <button type="button" class="quick-info-btn" data-info="wish">돈키오에 바라는 점</button>
+      </nav>
     </div>
   </header>
 
   <div class="res-cta-wrap">
+    <p style="margin:2px 0 2px;font-size:13.5px;font-weight:700;color:#7c5333;text-align:center;letter-spacing:-0.02em;line-height:1.4;white-space:nowrap;">갓 튀긴 바삭한 돈가스, 기다림 없이 예약하세요!</p>
     <button type="button" class="res-open-btn" id="resOpenBtnTop">⏰ 예약하기</button>
     <a href="tel:01028257793" class="res-call-btn">📞 직접 전화하기 (010-2825-7793)</a>
     <button type="button" class="res-last-pill" id="resLastPill">
@@ -1459,12 +1558,11 @@
 
     <div class="menu-panel">
       <div class="menu-panel-head blue">
-        <span>사이드 메뉴 · 생선까스</span>
-        <span class="sub">명태 사용</span>
+        <span>사이드 메뉴 · 생선가스</span>
       </div>
       <div class="single-grid">
         <div class="single-item">
-          <div class="single-name">생선까스 <small>(명태)</small></div>
+          <div class="single-name">생선가스</div>
           <div class="price-opts">
             <div class="price-chip">
               <span class="qty-dot g">1장</span>
@@ -2020,6 +2118,64 @@
           scrollToTopNow();
           setTimeout(scrollToTopNow, 0);
         }
+      });
+    })();
+  </script>
+
+  <div class="info-modal-backdrop" id="infoModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="info-modal-sheet">
+      <div class="info-modal-head">
+        <h3 class="info-modal-title" id="infoModalTitle">안내</h3>
+        <button type="button" class="info-modal-close" id="infoModalClose">닫기</button>
+      </div>
+      <div class="info-modal-body" id="infoModalBody"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var backdrop = document.getElementById('infoModalBackdrop');
+      var titleEl = document.getElementById('infoModalTitle');
+      var bodyEl = document.getElementById('infoModalBody');
+      var closeBtn = document.getElementById('infoModalClose');
+      if (!backdrop || !titleEl || !bodyEl || !closeBtn) return;
+
+      var CONTENT = {
+        intro: {
+          title: '📝 돈키오돈까스 소개',
+          html: '<p style="margin:0 0 10px;">바삭바삭하고 두툼하게 갓 튀겨내는 푸드트럭 <strong>돈키오돈까스</strong>입니다!</p>' +
+                '<p style="margin:0;color:#785a40;font-size:13.5px;">원하시는 소개글 문구를 알려 주시면 이 자리에 바로 넣어 드릴게요.</p>'
+        },
+        photos: {
+          title: '📸 돈가스 사진',
+          html: '<img class="info-modal-photo" src="truck.jpg" alt="돈키오돈까스 푸드트럭">' +
+                '<p style="margin:0;color:#785a40;font-size:13.5px;">채팅으로 실제 돈가스 사진을 보내 주시면 메뉴별로 예쁘게 올려 드릴게요!</p>'
+        },
+        wish: {
+          title: '💬 돈키오에 바라는 점',
+          html: '<p style="margin:0 0 10px;">메뉴 추천이나 운영 건의 등 편하게 남겨 주세요!</p>' +
+                '<p style="margin:0;color:#785a40;font-size:13.5px;">(미리보기 상태 · 반영 확정 시 실제 입력창·전송 기능까지 연결해 드릴게요.)</p>'
+        }
+      };
+
+      function openInfo(key) {
+        var c = CONTENT[key];
+        if (!c) return;
+        titleEl.textContent = c.title;
+        bodyEl.innerHTML = c.html;
+        backdrop.classList.add('open');
+      }
+      function closeInfo() {
+        backdrop.classList.remove('open');
+      }
+
+      document.querySelectorAll('.quick-info-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openInfo(btn.getAttribute('data-info'));
+        });
+      });
+      closeBtn.addEventListener('click', closeInfo);
+      backdrop.addEventListener('click', function (e) {
+        if (e.target === backdrop) closeInfo();
       });
     })();
   </script>
