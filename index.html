@@ -1743,7 +1743,9 @@
     form.style.display = "none";
     statusCard.classList.add("show");
   }
+  let modalHistoryPushed = false;
   function openModal(mode) {
+    const wasOpen = backdrop.classList.contains("open");
     if (mode === "status" && currentRes) {
       showStatusMode();
       renderStatus(currentRes.status || "pending");
@@ -1752,10 +1754,26 @@
       showFormMode();
     }
     backdrop.classList.add("open");
+    if (!wasOpen) {
+      try {
+        history.pushState({ donkioModal: true }, "", "#reserve");
+        modalHistoryPushed = true;
+      } catch (_) {}
+    }
   }
-  function closeModal() {
+  function closeModal(fromPopState) {
     backdrop.classList.remove("open");
+    if (fromPopState !== true && modalHistoryPushed) {
+      modalHistoryPushed = false;
+      try { history.back(); } catch (_) {}
+    }
   }
+  window.addEventListener("popstate", () => {
+    if (backdrop.classList.contains("open")) {
+      modalHistoryPushed = false;
+      closeModal(true);
+    }
+  });
 
   async function checkStatus() {
     if (!currentRes || !currentRes.id) return;
