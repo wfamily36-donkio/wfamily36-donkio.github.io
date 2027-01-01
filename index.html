@@ -1281,6 +1281,19 @@
     letter-spacing: -0.01em;
     white-space: nowrap;
   }
+  .market-stamp-loc {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.16);
+    color: #9a3412;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
 </style>
 </head>
 <body>
@@ -1299,6 +1312,7 @@
             <span id="marketDateTop">1월 1일</span>
           </div>
           <div id="marketDayBig" class="market-stamp-day">금요일 <span style="color:#ea580c;">장</span></div>
+          <div id="marketLoc" class="market-stamp-loc">후곡16단지</div>
         </div>
       </div>
       <p style="margin-top:8px;">방금 튀겨낸 바삭한 돈가스를 기다림 없이 미리 예약해 보세요!</p>
@@ -1870,15 +1884,30 @@
     startPolling();
   }
 
-  // Render live Korea date + editorial brush-calligraphy market day lettering (예: 1.1 / 금요장)
+  // Render live Korea date + market day + daily location badge
   const marketDateTop = document.getElementById("marketDateTop");
   const marketDayBig = document.getElementById("marketDayBig");
+  const marketLoc = document.getElementById("marketLoc");
   if (marketDateTop && marketDayBig) {
     const now = new Date();
     const kst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
     const prefixes = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
+    const locations = {
+      1: "반달마을",
+      2: "신트리2단지",
+      3: "구로항동",
+      4: "목동12단지",
+      5: "후곡16단지",
+      6: "별빛마을",
+    };
+    const dow = kst.getDay();
     marketDateTop.textContent = `${kst.getMonth() + 1}월 ${kst.getDate()}일`;
-    marketDayBig.innerHTML = `${prefixes[kst.getDay()]} <span style="color:#ea580c;">장</span>`;
+    marketDayBig.innerHTML = `${prefixes[dow]} <span style="color:#ea580c;">장</span>`;
+    if (marketLoc) {
+      const loc = locations[dow] || "";
+      marketLoc.textContent = loc;
+      marketLoc.style.display = loc ? "inline-block" : "none";
+    }
   }
 
   // Tap any menu card on the menu board to open reservation popup pre-filled!
