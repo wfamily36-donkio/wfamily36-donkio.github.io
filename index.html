@@ -1915,5 +1915,36 @@
   }
 })();
 </script>
+  <script>
+    (function () {
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      function scrollToTopNow() {
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+        if (document.documentElement) document.documentElement.scrollTop = 0;
+        if (document.body) document.body.scrollTop = 0;
+      }
+      scrollToTopNow();
+      document.addEventListener('DOMContentLoaded', function () {
+        scrollToTopNow();
+        setTimeout(scrollToTopNow, 0);
+      });
+      window.addEventListener('load', function () {
+        scrollToTopNow();
+        setTimeout(scrollToTopNow, 0);
+      });
+      window.addEventListener('pageshow', function () {
+        scrollToTopNow();
+        setTimeout(scrollToTopNow, 0);
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') {
+          scrollToTopNow();
+          setTimeout(scrollToTopNow, 0);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
