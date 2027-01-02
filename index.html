@@ -2121,8 +2121,32 @@
         <label class="res-label" for="resTime" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span class="res-step-num">2</span>예약 시간 <span style="font-size:12px;font-weight:700;color:#b45309;margin-left:auto;">원하는 시간 직접 입력 가능하세요.</span></label>
         <input class="res-input" id="resTime" type="text" placeholder="아래 시간 버튼을 톡 눌러 주세요 (예: 5:30)" required>
         <div id="resTimeChips">
-          <div class="res-time-sub">4:00 ~ 6:30 (10분 단위)</div>
+          <div class="res-time-sub">12:00 ~ 6:30 (10분 단위)</div>
           <div class="res-time-grid">
+            <button type="button" class="res-chip" data-time="12:00">12:00</button>
+            <button type="button" class="res-chip" data-time="12:10">12:10</button>
+            <button type="button" class="res-chip" data-time="12:20">12:20</button>
+            <button type="button" class="res-chip" data-time="12:30">12:30</button>
+            <button type="button" class="res-chip" data-time="12:40">12:40</button>
+            <button type="button" class="res-chip" data-time="12:50">12:50</button>
+            <button type="button" class="res-chip" data-time="1:00">1:00</button>
+            <button type="button" class="res-chip" data-time="1:10">1:10</button>
+            <button type="button" class="res-chip" data-time="1:20">1:20</button>
+            <button type="button" class="res-chip" data-time="1:30">1:30</button>
+            <button type="button" class="res-chip" data-time="1:40">1:40</button>
+            <button type="button" class="res-chip" data-time="1:50">1:50</button>
+            <button type="button" class="res-chip" data-time="2:00">2:00</button>
+            <button type="button" class="res-chip" data-time="2:10">2:10</button>
+            <button type="button" class="res-chip" data-time="2:20">2:20</button>
+            <button type="button" class="res-chip" data-time="2:30">2:30</button>
+            <button type="button" class="res-chip" data-time="2:40">2:40</button>
+            <button type="button" class="res-chip" data-time="2:50">2:50</button>
+            <button type="button" class="res-chip" data-time="3:00">3:00</button>
+            <button type="button" class="res-chip" data-time="3:10">3:10</button>
+            <button type="button" class="res-chip" data-time="3:20">3:20</button>
+            <button type="button" class="res-chip" data-time="3:30">3:30</button>
+            <button type="button" class="res-chip" data-time="3:40">3:40</button>
+            <button type="button" class="res-chip" data-time="3:50">3:50</button>
             <button type="button" class="res-chip" data-time="4:00">4:00</button>
             <button type="button" class="res-chip" data-time="4:10">4:10</button>
             <button type="button" class="res-chip" data-time="4:20">4:20</button>
@@ -2170,6 +2194,7 @@
           <button type="button" class="res-chip res-chip-side" data-menu="A세트">A세트</button>
           <button type="button" class="res-chip res-chip-side" data-menu="B세트">B세트</button>
           <button type="button" class="res-chip res-chip-side" data-menu="C세트">C세트</button>
+          <button type="button" id="resBackToMenuBtn" style="padding:5px 10px;border-radius:999px;border:0;background:linear-gradient(135deg,#fb923c 0%,#ea580c 100%);color:#fff;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(234,88,12,0.22);">메뉴 다시 보러가기</button>
         </div>
       </div>
 
@@ -2451,12 +2476,22 @@
   newBtn.addEventListener("click", () => openModal("form"));
   lastPill.addEventListener("click", () => openModal("status"));
 
+  const resBackToMenuBtn = document.getElementById("resBackToMenuBtn");
   document.querySelectorAll("#resTimeChips .res-chip").forEach((btn) => {
     btn.addEventListener("click", () => {
       timeInput.value = btn.dataset.time;
       document.querySelectorAll("#resTimeChips .res-chip").forEach((b) => b.classList.toggle("active", b === btn));
     });
   });
+  if (resBackToMenuBtn) {
+    resBackToMenuBtn.addEventListener("click", () => {
+      closeModal();
+      setTimeout(() => {
+        const menuSec = document.querySelector(".menu-card, .set-grid, #menuSection") || document.body;
+        if (menuSec && menuSec.scrollIntoView) menuSec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 120);
+    });
+  }
   document.querySelectorAll("#resMenuChips .res-chip").forEach((btn) => {
     btn.addEventListener("click", () => {
       const m = btn.dataset.menu;
