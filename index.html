@@ -1626,12 +1626,33 @@
       var hiddenDate = '';
       try { hiddenDate = localStorage.getItem(HIDE_KEY) || ''; } catch (e) {}
 
+      var closedHistoryPushed = false;
+      function isClosedOpen() {
+        return backdrop.style.display === 'flex';
+      }
       function openPopup() {
+        var wasOpen = isClosedOpen();
         backdrop.style.display = 'flex';
+        if (!wasOpen) {
+          try {
+            history.pushState({ donkioNotice: true }, '', '#notice');
+            closedHistoryPushed = true;
+          } catch (e) {}
+        }
       }
-      function closePopup() {
+      function closePopup(fromPopState) {
         backdrop.style.display = 'none';
+        if (fromPopState !== true && closedHistoryPushed) {
+          closedHistoryPushed = false;
+          try { history.back(); } catch (e) {}
+        }
       }
+      window.addEventListener('popstate', function () {
+        if (isClosedOpen()) {
+          closedHistoryPushed = false;
+          closePopup(true);
+        }
+      });
 
       if (hiddenDate !== kst) {
         openPopup();
@@ -1640,7 +1661,7 @@
         try { localStorage.setItem(HIDE_KEY, kst); } catch (e) {}
         closePopup();
       });
-      closeBtn.addEventListener('click', closePopup);
+      closeBtn.addEventListener('click', function () { closePopup(); });
       backdrop.addEventListener('click', function (e) {
         if (e.target === backdrop) closePopup();
       });
@@ -2452,18 +2473,36 @@
         if (!c) return;
         titleEl.textContent = c.title;
         bodyEl.innerHTML = c.html;
+        var wasOpen = backdrop.classList.contains('open');
         backdrop.classList.add('open');
+        if (!wasOpen) {
+          try {
+            history.pushState({ donkioInfo: true }, '', '#info');
+            infoHistoryPushed = true;
+          } catch (e) {}
+        }
       }
-      function closeInfo() {
+      var infoHistoryPushed = false;
+      function closeInfo(fromPopState) {
         backdrop.classList.remove('open');
+        if (fromPopState !== true && infoHistoryPushed) {
+          infoHistoryPushed = false;
+          try { history.back(); } catch (e) {}
+        }
       }
+      window.addEventListener('popstate', function () {
+        if (backdrop.classList.contains('open')) {
+          infoHistoryPushed = false;
+          closeInfo(true);
+        }
+      });
 
       document.querySelectorAll('.quick-info-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
           openInfo(btn.getAttribute('data-info'));
         });
       });
-      closeBtn.addEventListener('click', closeInfo);
+      closeBtn.addEventListener('click', function () { closeInfo(); });
       backdrop.addEventListener('click', function (e) {
         if (e.target === backdrop) closeInfo();
       });
