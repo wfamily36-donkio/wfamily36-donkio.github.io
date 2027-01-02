@@ -1406,6 +1406,98 @@
     line-height: 1.65;
     color: #4a3525;
     word-break: keep-all;
+    max-height: 68vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 2px;
+  }
+  .intro-hero {
+    padding: 16px 14px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff3d6 0%, #ffedd5 100%);
+    border: 1.5px solid #fed7aa;
+    text-align: center;
+    margin-bottom: 11px;
+  }
+  .intro-hero-badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #b45309;
+    background: #fff;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid #fde68a;
+    margin-bottom: 7px;
+  }
+  .intro-hero-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 900;
+    color: #5c3415;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .intro-hero-sub {
+    margin: 6px 0 0;
+    font-size: 13.5px;
+    color: #78502f;
+    line-height: 1.5;
+  }
+  .intro-card {
+    background: #fffdf9;
+    border: 1.5px solid #f3e2ce;
+    border-radius: 16px;
+    padding: 13px 14px;
+    margin-bottom: 10px;
+    box-shadow: 0 3px 10px rgba(180, 83, 9, 0.05);
+  }
+  .intro-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .intro-tag.amber { background: #fef3c7; color: #b45309; }
+  .intro-tag.green { background: #dcfce7; color: #15803d; }
+  .intro-tag.rose { background: #ffe4e6; color: #be123c; }
+  .intro-card-title {
+    margin: 0 0 5px;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #431407;
+    letter-spacing: -0.02em;
+  }
+  .intro-card p {
+    margin: 0;
+    font-size: 14px;
+    color: #5c4330;
+    line-height: 1.62;
+  }
+  .intro-quote {
+    margin: 8px 0;
+    padding: 11px 13px;
+    border-radius: 14px;
+    background: #fff7ed;
+    border: 1.5px dashed #fdba74;
+    font-size: 15px;
+    font-weight: 800;
+    color: #9a3412;
+    text-align: center;
+    line-height: 1.45;
+  }
+  .intro-foot {
+    margin: 12px 0 2px;
+    padding: 11px 12px;
+    border-radius: 14px;
+    background: #fef3c7;
+    color: #78350f;
+    font-size: 13.5px;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.45;
   }
   .info-modal-photo {
     width: 100%;
@@ -2284,22 +2376,35 @@
 
       var CONTENT = {
         intro: {
-          title: '📝 돈키오돈까스 소개',
-          html: '<p style="margin:0 0 10px;">바삭바삭하고 두툼하게 갓 튀겨내는 푸드트럭 <strong>돈키오돈까스</strong>입니다!</p>' +
-                '<p style="margin:0;color:#785a40;font-size:13.5px;">원하시는 소개글 문구를 알려 주시면 이 자리에 바로 넣어 드릴게요.</p>'
+          title: '돈키오돈까스 소개',
+          html: '<div class="intro-hero">' +
+                  '<div class="intro-hero-badge">반가워요, 어서 오세요</div>' +
+                  '<h4 class="intro-hero-title">안녕하세요, 돈키오돈까스입니다 😊</h4>' +
+                  '<p class="intro-hero-sub">노란 푸드트럭에서 오늘도<br>바삭하고 따뜻한 한 끼를 준비하고 있어요.</p>' +
+                '</div>' +
+                '<div class="intro-card">' +
+                  '<span class="intro-tag amber">6년째 돈가스 연구 중</span>' +
+                  '<h5 class="intro-card-title">어제보다 오늘이 더 맛있게!</h5>' +
+                  '<p>어느덧 돈가스를 연구한 지 <strong>6년째</strong>가 됐습니다. 튀김옷은 더 바삭하게, 속살은 더 촉촉하게… 지금도 매일 조금씩 맛을 다듬고 있어요.<br><br>솔직히 말씀드리면, 6년 내공이 쌓인 <strong>지금이 아마도 제일 맛있을 거예요!</strong> (다음 달엔 또 바뀔지도 모르지만요 ㅎㅎ)</p>' +
+                '</div>' +
+                '<div class="intro-card">' +
+                  '<span class="intro-tag green">가족에게 주던 마음 그대로</span>' +
+                  '<h5 class="intro-card-title">잘 먹어주는 얼굴이 좋아서</h5>' +
+                  '<p>집에서 가족들에게 돈가스를 만들어 주면 다들 그렇게 좋아하더라고요. 접시가 금세 비워지는 걸 볼 때마다 괜히 뿌듯해지곤 합니다.<br><br>찾아 주시는 손님들께도 <strong>우리 가족에게 내어 드리는 마음 그대로</strong>, 한 장 한 장 정성스럽게 튀기고 있어요.</p>' +
+                '</div>' +
+                '<div class="intro-card">' +
+                  '<span class="intro-tag rose">가장 기억에 남는 문자</span>' +
+                  '<h5 class="intro-card-title">제가 더 행복했던 어느 저녁</h5>' +
+                  '<p>어느 날, 저희 돈가스를 드신 손님께서 짧은 문자 한 통을 보내 주셨어요.</p>' +
+                  '<div class="intro-quote">“덕분에 행복한 저녁 식사를 했어요.”</div>' +
+                  '<p>맛있게 드셔 주신 것도 감사한데, 그 한마디에 <strong>제가 오히려 더 큰 행복을 선물 받았답니다.</strong></p>' +
+                '</div>' +
+                '<div class="intro-foot">오늘도 여러분의 식탁에<br>바삭한 행복이 닿을 수 있게 준비해 둘게요!</div>'
         },
         photos: {
           title: '돈가스 사진',
           html: '<p class="info-photo-sub">오늘 돈가스 반찬 어때요?</p>' +
                 '<div class="info-photo-grid">' +
-                  '<div class="info-photo-card">' +
-                    '<img src="menu-pork.jpg" alt="생선가스">' +
-                    '<div class="info-photo-cap">' +
-                      '<span class="info-photo-tag blue">사이드 메뉴</span>' +
-                      '<div class="info-photo-name">생선가스</div>' +
-                      '<div class="info-photo-desc">바삭한 튀김옷 속에 부드러운 생선살이 촉촉!</div>' +
-                    '</div>' +
-                  '</div>' +
                   '<div class="info-photo-card">' +
                     '<img src="menu-cheese.jpg" alt="치즈돈가스">' +
                     '<div class="info-photo-cap">' +
@@ -2313,7 +2418,7 @@
                     '<div class="info-photo-cap">' +
                       '<span class="info-photo-tag green">담백한 맛</span>' +
                       '<div class="info-photo-name">치킨 안심가스</div>' +
-                      '<div class="info-photo-desc">부드럽고 담백한 안심살로 아이도 좋아요!</div>' +
+                      '<div class="info-photo-desc">부드럽고 담백한 안심살로 아이들도 좋아해요~</div>' +
                     '</div>' +
                   '</div>' +
                   '<div class="info-photo-card">' +
@@ -2322,6 +2427,14 @@
                       '<span class="info-photo-tag rose">달콤 간식</span>' +
                       '<div class="info-photo-name">고구마스틱</div>' +
                       '<div class="info-photo-desc">달콤한 고구마가 쏙~ 바삭하게 즐겨요!</div>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="info-photo-card">' +
+                    '<img src="menu-pork.jpg" alt="생선가스">' +
+                    '<div class="info-photo-cap">' +
+                      '<span class="info-photo-tag blue">사이드 메뉴</span>' +
+                      '<div class="info-photo-name">생선가스</div>' +
+                      '<div class="info-photo-desc">바삭한 튀김옷 속에 부드러운 생선살이 촉촉!</div>' +
                     '</div>' +
                   '</div>' +
                 '</div>' +
