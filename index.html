@@ -1813,7 +1813,7 @@
 
       window.checkDonkioResPaused = async function (showPopupOnPause) {
         try {
-          var r = await fetch(SB_URL + '/rest/v1/tonkatsu_notes?color=eq.res_state&pin_hash=eq.global_pause&order=id.desc&limit=1&select=status&t=' + Date.now(), {
+          var r = await fetch(SB_URL + '/rest/v1/tonkatsu_notes?color=eq.res_state&pin_hash=eq.global_pause&order=id.desc&limit=1&select=status', {
             headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY },
             cache: 'no-store'
           });
