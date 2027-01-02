@@ -1409,6 +1409,7 @@
     max-height: 68vh;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
+    padding-top: 2px;
     padding-right: 2px;
   }
   .intro-hero {
@@ -1499,6 +1500,134 @@
     text-align: center;
     line-height: 1.45;
   }
+  .wish-hero {
+    padding: 13px 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fff3d6 0%, #ffedd5 100%);
+    border: 1.5px solid #fed7aa;
+    font-size: 13.5px;
+    color: #5c3415;
+    line-height: 1.55;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .wish-label {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #7c3f12;
+    margin: 10px 0 6px;
+  }
+  .wish-emoji-row, .wish-market-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .wish-chip {
+    border: 1.5px solid #fed7aa;
+    background: #fffdf9;
+    color: #5c3415;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+  .wish-chip.active {
+    background: #ffedd5;
+    border-color: #f59e0b;
+    color: #9a3412;
+    box-shadow: 0 2px 6px rgba(245, 158, 11, 0.16);
+  }
+  .wish-textarea {
+    width: 100%;
+    min-height: 92px;
+    padding: 11px 12px;
+    border-radius: 14px;
+    border: 1.5px solid #fed7aa;
+    background: #fffdf9;
+    font: inherit;
+    font-size: 14px;
+    color: #3d2412;
+    resize: vertical;
+    line-height: 1.5;
+    box-sizing: border-box;
+  }
+  .wish-textarea:focus, .wish-input:focus {
+    outline: none;
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
+  }
+  .wish-opt-row {
+    margin-top: 8px;
+  }
+  .wish-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 10px;
+    border-radius: 12px;
+    border: 1.5px solid #f3e2ce;
+    background: #fffdf9;
+    font: inherit;
+    font-size: 13px;
+    color: #3d2412;
+    box-sizing: border-box;
+  }
+  .wish-submit-btn {
+    width: 100%;
+    min-height: 46px;
+    margin-top: 12px;
+    border: 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+    color: #fff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(234, 88, 12, 0.22);
+  }
+  .wish-submit-btn:disabled { opacity: 0.6; cursor: default; }
+  .wish-status {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    color: #9a3412;
+    min-height: 18px;
+  }
+  .wish-history {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1.5px dashed #fde68a;
+  }
+  .wish-hist-item {
+    background: #fffdf9;
+    border: 1.5px solid #f3e2ce;
+    border-radius: 14px;
+    padding: 10px 11px;
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .wish-hist-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: #8c6b50;
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+  .wish-reply-box {
+    margin-top: 7px;
+    padding: 8px 10px;
+    border-radius: 11px;
+    background: #fef3c7;
+    color: #78350f;
+    font-size: 12.8px;
+    font-weight: 600;
+  }
   .info-modal-photo {
     width: 100%;
     border-radius: 14px;
@@ -1507,7 +1636,7 @@
     border: 1px solid #fed7aa;
   }
   .info-photo-sub {
-    margin: -4px 0 12px;
+    margin: 2px 0 12px;
     font-size: 13.5px;
     font-weight: 700;
     color: #b45309;
@@ -2411,14 +2540,14 @@
                 '<div class="intro-card">' +
                   '<span class="intro-tag green">가족에게 주던 마음 그대로</span>' +
                   '<h5 class="intro-card-title">잘 먹어주는 얼굴이 좋아서</h5>' +
-                  '<p>집에서 가족들에게 돈가스를 만들어 주면 다들 그렇게 좋아하더라고요. 접시가 금세 비워지는 걸 볼 때마다 괜히 뿌듯해지곤 합니다.<br><br>찾아 주시는 손님들께도 <strong>우리 가족에게 내어 드리는 마음 그대로</strong>, 한 장 한 장 정성스럽게 튀기고 있어요.</p>' +
+                  '<p>가족들에게 돈가스를 만들어 주면 다들 그렇게 좋아하더라고요. 접시가 금세 비워지는 걸 볼 때마다 괜히 뿌듯해지곤 합니다.<br><br>찾아 주시는 손님들께도 <strong>우리 가족에게 내어 드리는 마음 그대로</strong>, 한 장 한 장 정성스럽게 튀기고 있어요.</p>' +
                 '</div>' +
                 '<div class="intro-card">' +
                   '<span class="intro-tag rose">가장 기억에 남는 문자</span>' +
                   '<h5 class="intro-card-title">제가 더 행복했던 어느 저녁</h5>' +
                   '<p>어느 날, 저희 돈가스를 드신 손님께서 짧은 문자 한 통을 보내 주셨어요.</p>' +
                   '<div class="intro-quote">“덕분에 행복한 저녁 식사를 했어요.”</div>' +
-                  '<p>맛있게 드셔 주신 것도 감사한데, 그 한마디에 <strong>제가 오히려 더 큰 행복을 선물 받았답니다.</strong></p>' +
+                  '<p>맛있게 드셔 주신 것도 감사한데, 그 한마디에 <strong>제가 오히려 더 큰 행복을 선물 받았습니다.</strong></p>' +
                 '</div>' +
                 '<div class="intro-foot">오늘도 여러분의 식탁에<br>바삭한 행복이 닿을 수 있게 준비해 둘게요!</div>'
         },
@@ -2463,16 +2592,222 @@
         },
         wish: {
           title: '💬 돈키오에 바라는 점',
-          html: '<p style="margin:0 0 10px;">메뉴 추천이나 운영 건의 등 편하게 남겨 주세요!</p>' +
-                '<p style="margin:0;color:#785a40;font-size:13.5px;">(미리보기 상태 · 반영 확정 시 실제 입력창·전송 기능까지 연결해 드릴게요.)</p>'
+          html: '<div class="wish-hero">돈가스 맛 평가나 개선할 점, 하고 싶은 말을 남겨 주세요!<br>소중한 의견을 모아 <strong>더 맛있는 돈가스</strong>를 만드는 데 꼭 반영할게요 😊</div>' +
+                '<div class="wish-label">오늘의 기분 이모티콘 (선택)</div>' +
+                '<div class="wish-emoji-row" id="wishEmojiRow">' +
+                  '<button type="button" class="wish-chip" data-emoji="😋 맛있어요">😋 맛있어요</button>' +
+                  '<button type="button" class="wish-chip" data-emoji="👍 또 먹을래요">👍 또 먹을래요</button>' +
+                  '<button type="button" class="wish-chip" data-emoji="🔥 바삭해요">🔥 바삭해요</button>' +
+                  '<button type="button" class="wish-chip" data-emoji="💡 아이디어">💡 아이디어</button>' +
+                  '<button type="button" class="wish-chip" data-emoji="🙏 아쉬웠어요">🙏 아쉬웠어요</button>' +
+                  '<button type="button" class="wish-chip" data-emoji="❤️ 응원해요">❤️ 응원해요</button>' +
+                '</div>' +
+                '<div class="wish-label">사장님께 전하는 메모</div>' +
+                '<textarea class="wish-textarea" id="wishText" maxlength="400" placeholder="예: 치즈돈가스 정말 맛있었어요! 소스가 조금 더 달콤하면 좋겠어요 😊"></textarea>' +
+                '<div class="wish-label">구매 장소</div>' +
+                '<div class="wish-market-row" id="wishMarketRow">' +
+                  '<button type="button" class="wish-chip" data-market="월요장 (반달마을)">월요장</button>' +
+                  '<button type="button" class="wish-chip" data-market="화요장 (신트리2단지)">화요장</button>' +
+                  '<button type="button" class="wish-chip" data-market="수요장 (구로항동)">수요장</button>' +
+                  '<button type="button" class="wish-chip" data-market="목요장 (목동12단지)">목요장</button>' +
+                  '<button type="button" class="wish-chip" data-market="금요장 (후곡16단지)">금요장</button>' +
+                  '<button type="button" class="wish-chip" data-market="토요장 (별빛마을)">토요장</button>' +
+                  '<button type="button" class="wish-chip" data-market="기타">기타</button>' +
+                '</div>' +
+                '<div class="wish-label">닉네임 (선택)</div>' +
+                '<div class="wish-opt-row">' +
+                  '<input type="text" class="wish-input" id="wishNick" maxlength="20" placeholder="닉네임 (예: 햇살맘)">' +
+                '</div>' +
+                '<button type="button" class="wish-submit-btn" id="wishSubmitBtn">💌 내용 보내기</button>' +
+                '<div class="wish-status" id="wishStatus"></div>' +
+                '<div class="wish-history" id="wishHistoryWrap" style="display:none;">' +
+                  '<div class="wish-label" style="margin-top:0;">내 글 & 사장님 답장</div>' +
+                  '<div id="wishHistoryList"></div>' +
+                '</div>'
         }
       };
+
+      var WISH_SUPABASE_URL = "https://mhndfneqpalzqysddwui.supabase.co";
+      var WISH_ANON_KEY = "sb_publishable_xsWpcrViQymMjTGojedSBA_3puuMr8G";
+      var WISH_TABLE = "tonkatsu_notes";
+      var WISH_NTFY = "donkio-8a1850dfa06b";
+      var WISH_LS_KEY = "donkio_my_wishes_v1";
+
+      function escWish(s) {
+        return String(s || '').replace(/[&<>"']/g, function (c) {
+          return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c];
+        });
+      }
+
+      function initWishPopup() {
+        var emojiRow = document.getElementById('wishEmojiRow');
+        var marketRow = document.getElementById('wishMarketRow');
+        var textEl = document.getElementById('wishText');
+        var nickEl = document.getElementById('wishNick');
+        var submitBtn = document.getElementById('wishSubmitBtn');
+        var statusEl = document.getElementById('wishStatus');
+        if (!emojiRow || !marketRow || !textEl || !submitBtn) return;
+
+        var selectedEmoji = '';
+        var selectedMarket = '';
+
+        emojiRow.querySelectorAll('.wish-chip').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var val = btn.getAttribute('data-emoji');
+            if (selectedEmoji === val) {
+              selectedEmoji = '';
+              btn.classList.remove('active');
+            } else {
+              emojiRow.querySelectorAll('.wish-chip').forEach(function (b) { b.classList.remove('active'); });
+              selectedEmoji = val;
+              btn.classList.add('active');
+            }
+          });
+        });
+
+        marketRow.querySelectorAll('.wish-chip').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var val = btn.getAttribute('data-market');
+            marketRow.querySelectorAll('.wish-chip').forEach(function (b) { b.classList.remove('active'); });
+            selectedMarket = val;
+            btn.classList.add('active');
+          });
+        });
+
+        async function loadMyWishes() {
+          var wrap = document.getElementById('wishHistoryWrap');
+          var list = document.getElementById('wishHistoryList');
+          if (!wrap || !list) return;
+          var ids = [];
+          try { ids = JSON.parse(localStorage.getItem(WISH_LS_KEY) || '[]'); } catch (e) {}
+          if (!Array.isArray(ids) || !ids.length) { wrap.style.display = 'none'; return; }
+          try {
+            var idFilter = ids.slice(-10).map(function (x) { return encodeURIComponent(x); }).join(',');
+            var r1 = await fetch(WISH_SUPABASE_URL + '/rest/v1/' + WISH_TABLE + '?id=in.(' + idFilter + ')&order=created_at.desc&select=id,body,created_at', {
+              headers: { apikey: WISH_ANON_KEY, Authorization: 'Bearer ' + WISH_ANON_KEY }
+            });
+            if (!r1.ok) return;
+            var myRows = await r1.json();
+            if (!Array.isArray(myRows) || !myRows.length) return;
+            var replyHashes = ids.slice(-10).map(function (x) { return 'reply_' + x; }).join(',');
+            var r2 = await fetch(WISH_SUPABASE_URL + '/rest/v1/' + WISH_TABLE + '?color=eq.wish_reply&pin_hash=in.(' + encodeURIComponent(replyHashes).replace(/%2C/g, ',') + ')&select=pin_hash,body,created_at', {
+              headers: { apikey: WISH_ANON_KEY, Authorization: 'Bearer ' + WISH_ANON_KEY }
+            });
+            var repMap = {};
+            if (r2.ok) {
+              var reps = await r2.json();
+              if (Array.isArray(reps)) {
+                reps.forEach(function (rp) {
+                  var wid = String(rp.pin_hash || '').replace(/^reply_/, '');
+                  (repMap[wid] = repMap[wid] || []).push(rp);
+                });
+              }
+            }
+            wrap.style.display = 'block';
+            list.innerHTML = myRows.map(function (row) {
+              var raw = String(row.body || '');
+              var market = '';
+              var emoji = '';
+              var msg = raw;
+              if (raw.indexOf('[바라는점') === 0) {
+                var end = raw.indexOf(']');
+                if (end !== -1) {
+                  raw.slice(1, end).split('|').slice(1).forEach(function (p) {
+                    p = p.trim();
+                    if (p.indexOf('emoji:') === 0) emoji = p.slice(6).trim();
+                    else if (p.indexOf('tel:') === 0) {}
+                    else if (p) market = p;
+                  });
+                  msg = raw.slice(end + 1).trim();
+                }
+              }
+              var repsHtml = (repMap[String(row.id)] || []).map(function (rp) {
+                return '<div class="wish-reply-box"><strong>사장님 답장</strong><br>' + escWish(rp.body).replace(/\n/g, '<br>') + '</div>';
+              }).join('');
+              var dateStr = String(row.created_at || '').slice(5, 16).replace('T', ' ');
+              return '<div class="wish-hist-item">' +
+                '<div class="wish-hist-meta"><span>' + escWish(market || '돈키오') + (emoji ? ' · ' + escWish(emoji) : '') + '</span><span>' + escWish(dateStr) + '</span></div>' +
+                '<div>' + escWish(msg).replace(/\n/g, '<br>') + '</div>' +
+                (repsHtml || '<div style="margin-top:5px;font-size:11.5px;color:#9a7b5c;">사장님 확인 대기 중이에요</div>') +
+              '</div>';
+            }).join('');
+          } catch (e) {}
+        }
+
+        loadMyWishes();
+
+        submitBtn.addEventListener('click', async function () {
+          var msg = textEl.value.trim();
+          if (!msg) {
+            statusEl.textContent = '남기실 내용을 먼저 적어 주세요!';
+            textEl.focus();
+            return;
+          }
+          var nick = (nickEl.value || '').trim() || '손님';
+          var parts = ['바라는점'];
+          if (selectedMarket) parts.push(selectedMarket);
+          if (selectedEmoji) parts.push('emoji:' + selectedEmoji);
+          var fullBody = '[' + parts.join(' | ') + '] ' + msg;
+
+          submitBtn.disabled = true;
+          statusEl.textContent = '소중한 의견을 보내고 있어요...';
+          try {
+            var r = await fetch(WISH_SUPABASE_URL + '/rest/v1/' + WISH_TABLE, {
+              method: 'POST',
+              headers: {
+                apikey: WISH_ANON_KEY,
+                Authorization: 'Bearer ' + WISH_ANON_KEY,
+                'Content-Type': 'application/json',
+                Prefer: 'return=representation'
+              },
+              body: JSON.stringify({
+                author_name: nick,
+                body: fullBody,
+                color: 'wish',
+                status: 'pending',
+                pin_hash: 'wish_anon'
+              })
+            });
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            var saved = await r.json();
+            if (Array.isArray(saved) && saved[0] && saved[0].id != null) {
+              var ids = [];
+              try { ids = JSON.parse(localStorage.getItem(WISH_LS_KEY) || '[]'); } catch (e) {}
+              ids.push(saved[0].id);
+              try { localStorage.setItem(WISH_LS_KEY, JSON.stringify(ids.slice(-20))); } catch (e) {}
+            }
+            try {
+              fetch('https://ntfy.sh', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  topic: WISH_NTFY,
+                  title: '[돈키오 바라는 점] ' + (selectedMarket || '신규'),
+                  message: (selectedEmoji ? selectedEmoji + ' · ' : '') + msg.slice(0, 120),
+                  priority: 4
+                }),
+                keepalive: true
+              }).catch(function () {});
+            } catch (e) {}
+            textEl.value = '';
+            statusEl.style.color = '#15803d';
+            statusEl.textContent = '전달 완료! 소중한 의견 감사합니다 😊';
+            loadMyWishes();
+          } catch (e) {
+            statusEl.style.color = '#b91c1c';
+            statusEl.textContent = '전송에 실패했어요. 잠시 후 다시 시도해 주세요.';
+          } finally {
+            submitBtn.disabled = false;
+          }
+        });
+      }
 
       function openInfo(key) {
         var c = CONTENT[key];
         if (!c) return;
         titleEl.textContent = c.title;
         bodyEl.innerHTML = c.html;
+        if (key === 'wish') initWishPopup();
         var wasOpen = backdrop.classList.contains('open');
         backdrop.classList.add('open');
         if (!wasOpen) {
