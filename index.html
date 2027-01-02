@@ -1753,69 +1753,6 @@
 </head>
 <body>
 <main class="wrap">
-  <div id="pauseResStrip" style="display:flex;align-items:center;justify-content:center;margin:0 0 10px;padding:9px 14px;border-radius:14px;background:linear-gradient(135deg,#fff1f2 0%,#ffedd5 100%);border:1.5px solid #fdba74;color:#9a3412;font-size:13px;font-weight:700;text-align:center;cursor:pointer;" role="button" tabindex="0" aria-label="예약 잠시 마감 안내 다시 보기">
-    🧡 현재 홈페이지 예약이 잠시 마감됐어요 ·&nbsp;<span style="text-decoration:underline;font-weight:800;">안내 보기</span>
-  </div>
-  <div id="pauseResBackdrop" role="dialog" aria-modal="true" aria-labelledby="pauseResTitle" style="display:none;position:fixed;inset:0;z-index:225;background:rgba(44,32,19,0.54);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:18px;">
-    <div style="width:100%;max-width:340px;background:#fffdf9;border-radius:26px;overflow:hidden;border:2px solid #fed7aa;box-shadow:0 22px 50px rgba(120,53,15,0.28);text-align:center;">
-      <div style="padding:22px 20px 16px;background:linear-gradient(180deg,#fff3e0 0%,#fffdf9 100%);">
-        <div style="display:inline-block;padding:4px 12px;border-radius:999px;background:#ffedd5;color:#c2410c;font-size:12px;font-weight:800;margin-bottom:10px;">예약 안내</div>
-        <div style="width:62px;height:62px;margin:0 auto 10px;border-radius:50%;background:#fff;border:2px solid #fdba74;display:flex;align-items:center;justify-content:center;font-size:31px;box-shadow:0 6px 14px rgba(234,88,12,0.12);">🧡</div>
-        <h2 id="pauseResTitle" style="margin:0 0 8px;font-size:19px;font-weight:900;color:#7c2d12;letter-spacing:-0.02em;">잠시 예약을 쉬어가고 있어요</h2>
-        <p style="margin:0;font-size:14px;color:#5c3a21;line-height:1.62;font-weight:600;">
-          현재 시간대 예약이 많이 차서<br>
-          홈페이지 예약 기능을 잠시 멈췄어요.<br><br>
-          가능하시면 지금은 <strong style="color:#c2410c;">전화 문의</strong> 부탁드릴게요!<br>
-          <span style="font-size:12.5px;color:#8c6b50;font-weight:500;">정성껏 구워서 맛있게 준비할게요 😊</span>
-        </p>
-      </div>
-      <div style="padding:12px 16px 16px;display:flex;gap:8px;background:#fffaf2;border-top:1px dashed #fed7aa;">
-        <a href="tel:01028257793" style="flex:1.25;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:14px;background:linear-gradient(135deg,#16a34a 0%,#15803d 100%);color:#fff;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 6px 14px rgba(22,163,74,0.22);">📞 전화하기</a>
-        <button type="button" id="pauseResCloseBtn" style="flex:1;min-height:46px;border-radius:14px;border:1.5px solid #e5d2ba;background:#fff;color:#5c3a21;font:inherit;font-size:14px;font-weight:800;cursor:pointer;">닫기</button>
-      </div>
-    </div>
-  </div>
-  <script>
-    (function () {
-      window.DONKIO_RES_PAUSED = true;
-      var strip = document.getElementById('pauseResStrip');
-      var backdrop = document.getElementById('pauseResBackdrop');
-      var closeBtn = document.getElementById('pauseResCloseBtn');
-      if (!strip || !backdrop || !closeBtn) return;
-      var histPushed = false;
-      window.openDonkioPausePopup = function () {
-        if (backdrop.style.display === 'flex') return;
-        backdrop.style.display = 'flex';
-        try {
-          if (!histPushed) {
-            history.pushState({ donkioPause: true }, '', '#paused');
-            histPushed = true;
-          }
-        } catch (e) {}
-      };
-      function closePause(fromPop) {
-        backdrop.style.display = 'none';
-        if (fromPop === true) { histPushed = false; return; }
-        if (histPushed) {
-          histPushed = false;
-          try { if (history.state && history.state.donkioPause) history.back(); } catch (e) {}
-        }
-      }
-      closeBtn.addEventListener('click', function () { closePause(false); });
-      backdrop.addEventListener('click', function (e) { if (e.target === backdrop) closePause(false); });
-      strip.addEventListener('click', window.openDonkioPausePopup);
-      strip.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.openDonkioPausePopup(); } });
-      window.addEventListener('popstate', function () {
-        if (backdrop.style.display === 'flex') closePause(true);
-      });
-      setTimeout(function () {
-        var closedBd = document.getElementById('closedPopupBackdrop');
-        if (!closedBd || closedBd.style.display !== 'flex') {
-          window.openDonkioPausePopup();
-        }
-      }, 150);
-    })();
-  </script>
   <div id="closedMiniStrip" style="display:none;margin:0 0 10px;padding:9px 14px;border-radius:14px;background:linear-gradient(135deg,#fff7ed 0%,#ffedd5 100%);border:1.5px solid #fdba74;color:#9a3412;font-size:13px;font-weight:700;text-align:center;cursor:pointer;" role="button" tabindex="0" aria-label="오늘 휴무 안내 다시 보기">
     🍀 1/2(토) 오늘은 잠시 쉬어가는 날이에요 · <span style="text-decoration:underline;font-weight:800;">안내 보기</span>
   </div>
@@ -2329,10 +2266,6 @@
   }
   let modalHistoryPushed = false;
   function openModal(mode) {
-    if (mode !== "status" && window.DONKIO_RES_PAUSED && typeof window.openDonkioPausePopup === "function") {
-      window.openDonkioPausePopup();
-      return;
-    }
     const wasOpen = backdrop.classList.contains("open");
     if (mode === "status" && currentRes) {
       showStatusMode();
