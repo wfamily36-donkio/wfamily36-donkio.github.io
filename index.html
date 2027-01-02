@@ -1631,6 +1631,38 @@
     font-size: 12.8px;
     font-weight: 600;
   }
+  .wish-hist-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1.5px solid #fed7aa;
+    background: #fff7ed;
+    color: #9a3412;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .wish-hist-note {
+    margin: 6px 2px 0;
+    font-size: 11.5px;
+    color: #9a7b5c;
+    text-align: center;
+  }
+  .wish-del-btn {
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+    border-radius: 8px;
+    padding: 3px 8px;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
   .info-modal-photo {
     width: 100%;
     border-radius: 14px;
@@ -1999,37 +2031,40 @@
 
       <div class="res-field">
         <label class="res-label" for="resTime" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span class="res-step-num">2</span>예약 시간 <span style="font-size:12px;font-weight:700;color:#b45309;margin-left:auto;">원하는 시간 직접 입력 가능하세요.</span></label>
-        <input class="res-input" id="resTime" type="text" placeholder="아래 시간 버튼을 톡 눌러 주세요 (예: 17:30)" required>
+        <input class="res-input" id="resTime" type="text" placeholder="아래 시간 버튼을 톡 눌러 주세요 (예: 5:30)" required>
         <div id="resTimeChips">
-          <div class="res-time-sub">16:30 ~ 18:30 (10분 단위)</div>
+          <div class="res-time-sub">4:00 ~ 6:30 (10분 단위)</div>
           <div class="res-time-grid">
-            <button type="button" class="res-chip" data-time="16:30">16:30</button>
-            <button type="button" class="res-chip" data-time="16:40">16:40</button>
-            <button type="button" class="res-chip" data-time="16:50">16:50</button>
-            <button type="button" class="res-chip" data-time="17:00">17:00</button>
-            <button type="button" class="res-chip" data-time="17:10">17:10</button>
-            <button type="button" class="res-chip" data-time="17:20">17:20</button>
-            <button type="button" class="res-chip" data-time="17:30">17:30</button>
-            <button type="button" class="res-chip" data-time="17:40">17:40</button>
-            <button type="button" class="res-chip" data-time="17:50">17:50</button>
-            <button type="button" class="res-chip" data-time="18:00">18:00</button>
-            <button type="button" class="res-chip" data-time="18:10">18:10</button>
-            <button type="button" class="res-chip" data-time="18:20">18:20</button>
-            <button type="button" class="res-chip" data-time="18:30">18:30</button>
+            <button type="button" class="res-chip" data-time="4:00">4:00</button>
+            <button type="button" class="res-chip" data-time="4:10">4:10</button>
+            <button type="button" class="res-chip" data-time="4:20">4:20</button>
+            <button type="button" class="res-chip" data-time="4:30">4:30</button>
+            <button type="button" class="res-chip" data-time="4:40">4:40</button>
+            <button type="button" class="res-chip" data-time="4:50">4:50</button>
+            <button type="button" class="res-chip" data-time="5:00">5:00</button>
+            <button type="button" class="res-chip" data-time="5:10">5:10</button>
+            <button type="button" class="res-chip" data-time="5:20">5:20</button>
+            <button type="button" class="res-chip" data-time="5:30">5:30</button>
+            <button type="button" class="res-chip" data-time="5:40">5:40</button>
+            <button type="button" class="res-chip" data-time="5:50">5:50</button>
+            <button type="button" class="res-chip" data-time="6:00">6:00</button>
+            <button type="button" class="res-chip" data-time="6:10">6:10</button>
+            <button type="button" class="res-chip" data-time="6:20">6:20</button>
+            <button type="button" class="res-chip" data-time="6:30">6:30</button>
           </div>
-          <div class="res-time-sub" style="margin-top:8px;">18:40 ~ 19:30 (5분 단위)</div>
+          <div class="res-time-sub" style="margin-top:8px;">6:40 ~ 7:30 (5분 단위)</div>
           <div class="res-time-grid">
-            <button type="button" class="res-chip" data-time="18:40">18:40</button>
-            <button type="button" class="res-chip" data-time="18:45">18:45</button>
-            <button type="button" class="res-chip" data-time="18:50">18:50</button>
-            <button type="button" class="res-chip" data-time="18:55">18:55</button>
-            <button type="button" class="res-chip" data-time="19:00">19:00</button>
-            <button type="button" class="res-chip" data-time="19:05">19:05</button>
-            <button type="button" class="res-chip" data-time="19:10">19:10</button>
-            <button type="button" class="res-chip" data-time="19:15">19:15</button>
-            <button type="button" class="res-chip" data-time="19:20">19:20</button>
-            <button type="button" class="res-chip" data-time="19:25">19:25</button>
-            <button type="button" class="res-chip" data-time="19:30">19:30</button>
+            <button type="button" class="res-chip" data-time="6:40">6:40</button>
+            <button type="button" class="res-chip" data-time="6:45">6:45</button>
+            <button type="button" class="res-chip" data-time="6:50">6:50</button>
+            <button type="button" class="res-chip" data-time="6:55">6:55</button>
+            <button type="button" class="res-chip" data-time="7:00">7:00</button>
+            <button type="button" class="res-chip" data-time="7:05">7:05</button>
+            <button type="button" class="res-chip" data-time="7:10">7:10</button>
+            <button type="button" class="res-chip" data-time="7:15">7:15</button>
+            <button type="button" class="res-chip" data-time="7:20">7:20</button>
+            <button type="button" class="res-chip" data-time="7:25">7:25</button>
+            <button type="button" class="res-chip" data-time="7:30">7:30</button>
           </div>
         </div>
       </div>
@@ -2623,8 +2658,14 @@
                 '<button type="button" class="wish-submit-btn" id="wishSubmitBtn">💌 내용 보내기</button>' +
                 '<div class="wish-status" id="wishStatus"></div>' +
                 '<div class="wish-history" id="wishHistoryWrap" style="display:none;">' +
-                  '<div class="wish-label" style="margin-top:0;">내 글 & 사장님 답장</div>' +
-                  '<div id="wishHistoryList"></div>' +
+                  '<button type="button" class="wish-hist-toggle" id="wishHistToggle" aria-expanded="false">' +
+                    '<span id="wishHistToggleText">내 글 &amp; 사장님 답장 보기</span>' +
+                    '<span id="wishHistArrow">▾</span>' +
+                  '</button>' +
+                  '<div id="wishHistoryBody" style="display:none;">' +
+                    '<p class="wish-hist-note">작성 후 2개월(60일)이 지나면 자동으로 삭제돼요.</p>' +
+                    '<div id="wishHistoryList"></div>' +
+                  '</div>' +
                 '</div>'
         }
       };
@@ -2675,22 +2716,70 @@
           });
         });
 
+        var TWO_MONTHS_MS = 60 * 24 * 60 * 60 * 1000;
+        var wishHistOpen = false;
+        var pendingDelId = null;
+
+        function bindHistToggle() {
+          var tBtn = document.getElementById('wishHistToggle');
+          var body = document.getElementById('wishHistoryBody');
+          var arrow = document.getElementById('wishHistArrow');
+          if (!tBtn || !body || !arrow || tBtn.getAttribute('data-bound') === '1') return;
+          tBtn.setAttribute('data-bound', '1');
+          tBtn.addEventListener('click', function () {
+            wishHistOpen = !wishHistOpen;
+            body.style.display = wishHistOpen ? 'block' : 'none';
+            arrow.textContent = wishHistOpen ? '▴' : '▾';
+            tBtn.setAttribute('aria-expanded', wishHistOpen ? 'true' : 'false');
+          });
+        }
+        bindHistToggle();
+
         async function loadMyWishes() {
           var wrap = document.getElementById('wishHistoryWrap');
           var list = document.getElementById('wishHistoryList');
+          var tText = document.getElementById('wishHistToggleText');
           if (!wrap || !list) return;
           var ids = [];
           try { ids = JSON.parse(localStorage.getItem(WISH_LS_KEY) || '[]'); } catch (e) {}
           if (!Array.isArray(ids) || !ids.length) { wrap.style.display = 'none'; return; }
           try {
-            var idFilter = ids.slice(-10).map(function (x) { return encodeURIComponent(x); }).join(',');
-            var r1 = await fetch(WISH_SUPABASE_URL + '/rest/v1/' + WISH_TABLE + '?id=in.(' + idFilter + ')&order=created_at.desc&select=id,body,created_at', {
+            var idFilter = ids.slice(-20).map(function (x) { return encodeURIComponent(x); }).join(',');
+            var r1 = await fetch(WISH_SUPABASE_URL + '/rest/v1/' + WISH_TABLE + '?id=in.(' + idFilter + ')&status=neq.deleted&order=created_at.desc&select=id,body,created_at,status', {
               headers: { apikey: WISH_ANON_KEY, Authorization: 'Bearer ' + WISH_ANON_KEY }
             });
             if (!r1.ok) return;
-            var myRows = await r1.json();
-            if (!Array.isArray(myRows) || !myRows.length) return;
-            var replyHashes = ids.slice(-10).map(function (x) { return 'reply_' + x; }).join(',');
+            var allRows = await r1.json();
+            if (!Array.isArray(allRows) || !allRows.length) { wrap.style.display = 'none'; return; }
+
+            var nowMs = Date.now();
+            var expiredIds = [];
+            var myRows = allRows.filter(function (row) {
+              var createdMs = Date.parse(row.created_at || '');
+              if (createdMs && (nowMs - createdMs) > TWO_MONTHS_MS) {
+                expiredIds.push(row.id);
+                return false;
+              }
+              return true;
+            });
+
+            if (expiredIds.length) {
+              var expSet = {};
+              expiredIds.forEach(function (eid) { expSet[String(eid)] = true; });
+              var kept = ids.filter(function (x) { return !expSet[String(x)]; });
+              try { localStorage.setItem(WISH_LS_KEY, JSON.stringify(kept)); } catch (e) {}
+              expiredIds.forEach(function (eid) {
+                fetch(WISH_SUPABASE_URL + '/rest/v1/' + WISH_TABLE + '?id=eq.' + encodeURIComponent(eid), {
+                  method: 'DELETE',
+                  headers: { apikey: WISH_ANON_KEY, Authorization: 'Bearer ' + WISH_ANON_KEY }
+                }).catch(function () {});
+              });
+            }
+
+            if (!myRows.length) { wrap.style.display = 'none'; return; }
+
+            var liveIds = myRows.map(function (r) { return r.id; });
+            var replyHashes = liveIds.map(function (x) { return 'reply_' + x; }).join(',');
             var r2 = await fetch(WISH_SUPABASE_URL + '/rest/v1/' + WISH_TABLE + '?color=eq.wish_reply&pin_hash=in.(' + encodeURIComponent(replyHashes).replace(/%2C/g, ',') + ')&select=pin_hash,body,created_at', {
               headers: { apikey: WISH_ANON_KEY, Authorization: 'Bearer ' + WISH_ANON_KEY }
             });
@@ -2705,6 +2794,7 @@
               }
             }
             wrap.style.display = 'block';
+            if (tText) tText.textContent = '내 글 & 사장님 답장 보기 (' + myRows.length + '건)';
             list.innerHTML = myRows.map(function (row) {
               var raw = String(row.body || '');
               var market = '';
@@ -2726,12 +2816,57 @@
                 return '<div class="wish-reply-box"><strong>사장님 답장</strong><br>' + escWish(rp.body).replace(/\n/g, '<br>') + '</div>';
               }).join('');
               var dateStr = String(row.created_at || '').slice(5, 16).replace('T', ' ');
+              var rid = String(row.id);
+              var delLabel = pendingDelId === rid ? '정말 삭제?' : '삭제';
               return '<div class="wish-hist-item">' +
-                '<div class="wish-hist-meta"><span>' + escWish(market || '돈키오') + (emoji ? ' · ' + escWish(emoji) : '') + '</span><span>' + escWish(dateStr) + '</span></div>' +
+                '<div class="wish-hist-meta"><span>' + escWish(market || '돈키오') + (emoji ? ' · ' + escWish(emoji) : '') + '</span><span style="display:flex;align-items:center;gap:6px;">' + escWish(dateStr) + ' <button type="button" class="wish-del-btn" data-wish-del="' + escWish(rid) + '">' + delLabel + '</button></span></div>' +
                 '<div>' + escWish(msg).replace(/\n/g, '<br>') + '</div>' +
                 (repsHtml || '<div style="margin-top:5px;font-size:11.5px;color:#9a7b5c;">사장님 확인 대기 중이에요</div>') +
               '</div>';
             }).join('');
+
+            list.querySelectorAll('[data-wish-del]').forEach(function (btn) {
+              btn.addEventListener('click', async function () {
+                var rid = btn.getAttribute('data-wish-del');
+                if (pendingDelId !== rid) {
+                  pendingDelId = rid;
+                  btn.textContent = '정말 삭제?';
+                  setTimeout(function () {
+                    if (pendingDelId === rid) { pendingDelId = null; btn.textContent = '삭제'; }
+                  }, 3000);
+                  return;
+                }
+                pendingDelId = null;
+                btn.disabled = true;
+                btn.textContent = '삭제 중…';
+                try {
+                  var delRes = await fetch(WISH_SUPABASE_URL + '/rest/v1/' + WISH_TABLE + '?id=eq.' + encodeURIComponent(rid), {
+                    method: 'DELETE',
+                    headers: { apikey: WISH_ANON_KEY, Authorization: 'Bearer ' + WISH_ANON_KEY, Prefer: 'return=representation' }
+                  });
+                  var deleted = delRes.ok ? await delRes.json() : [];
+                  if (!Array.isArray(deleted) || !deleted.length) {
+                    await fetch(WISH_SUPABASE_URL + '/rest/v1/' + WISH_TABLE + '?id=eq.' + encodeURIComponent(rid), {
+                      method: 'PATCH',
+                      headers: { apikey: WISH_ANON_KEY, Authorization: 'Bearer ' + WISH_ANON_KEY, 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ status: 'deleted' })
+                    });
+                  }
+                  await fetch(WISH_SUPABASE_URL + '/rest/v1/' + WISH_TABLE + '?color=eq.wish_reply&pin_hash=eq.' + encodeURIComponent('reply_' + rid), {
+                    method: 'DELETE',
+                    headers: { apikey: WISH_ANON_KEY, Authorization: 'Bearer ' + WISH_ANON_KEY }
+                  }).catch(function () {});
+                  var curIds = [];
+                  try { curIds = JSON.parse(localStorage.getItem(WISH_LS_KEY) || '[]'); } catch (e) {}
+                  curIds = curIds.filter(function (x) { return String(x) !== rid; });
+                  try { localStorage.setItem(WISH_LS_KEY, JSON.stringify(curIds)); } catch (e) {}
+                  loadMyWishes();
+                } catch (e) {
+                  btn.disabled = false;
+                  btn.textContent = '삭제';
+                }
+              });
+            });
           } catch (e) {}
         }
 
