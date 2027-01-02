@@ -368,7 +368,7 @@
     gap: 6px;
   }
   .qty-dot {
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 800;
     color: #fff;
     padding: 2px 7px;
@@ -428,20 +428,22 @@
   }
   .set-num {
     flex-shrink: 0;
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     border-radius: 7px;
     background: var(--text);
     color: var(--card);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 800;
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
   .set-name {
-    font-size: 14px;
+    font-size: 16.5px;
     font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
   }
   .tap-hint {
     font-size: 12px;
@@ -1321,20 +1323,21 @@
   /* Hero bottom 3 quick buttons */
   .quick-info-row {
     display: grid;
-    grid-template-columns: 0.78fr 1fr 1.35fr;
+    grid-template-columns: 0.72fr 1.02fr 1.48fr;
     gap: 6px;
     margin: 10px 0 0;
   }
   .quick-info-btn {
-    min-height: 36px;
-    padding: 6px 4px;
+    min-height: 40px;
+    padding: 8px 4px;
     border-radius: 10px;
     border: 1px solid rgba(255, 255, 255, 0.72);
     background: rgba(255, 253, 248, 0.9);
     color: #5c3415;
     font: inherit;
-    font-size: 12px;
-    font-weight: 800;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
     line-height: 1.2;
     cursor: pointer;
     box-shadow: 0 2px 6px rgba(120, 53, 15, 0.08);
@@ -1411,10 +1414,105 @@
     margin-bottom: 10px;
     border: 1px solid #fed7aa;
   }
+  .info-photo-sub {
+    margin: -4px 0 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #b45309;
+    text-align: center;
+    background: #fef3c7;
+    padding: 6px 10px;
+    border-radius: 999px;
+  }
+  .info-photo-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .info-photo-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    background: #fffdf9;
+    border: 1.5px solid #fed7aa;
+    border-radius: 18px;
+    box-shadow: 0 3px 10px rgba(180, 83, 9, 0.06);
+  }
+  .info-photo-card img {
+    flex-shrink: 0;
+    width: 96px;
+    height: 96px;
+    border-radius: 14px;
+    object-fit: cover;
+    display: block;
+    background: #fff7ed;
+    border: 1.5px solid #fde68a;
+  }
+  .info-photo-cap {
+    flex: 1;
+    min-width: 0;
+    padding: 2px 2px 2px 0;
+  }
+  .info-photo-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 5px;
+    letter-spacing: -0.01em;
+  }
+  .info-photo-tag.blue { background: #dbeafe; color: #1d4ed8; }
+  .info-photo-tag.amber { background: #fef3c7; color: #b45309; }
+  .info-photo-tag.green { background: #dcfce7; color: #15803d; }
+  .info-photo-tag.rose { background: #ffe4e6; color: #be123c; }
+  .info-photo-name {
+    font-size: 17px;
+    font-weight: 800;
+    color: #431407;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .info-photo-desc {
+    margin-top: 4px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #6d4c33;
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+  .info-photo-foot {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #fff7ed;
+    border: 1.5px dashed #fdba74;
+    font-size: 13px;
+    font-weight: 800;
+    color: #9a3412;
+    text-align: center;
+  }
 </style>
 </head>
 <body>
 <main class="wrap">
+  <section id="closedTodayBanner" aria-label="오늘 휴무 안내" style="margin:0 0 12px;padding:18px 14px;border-radius:20px;background:linear-gradient(135deg,#dc2626 0%,#b91c1c 100%);color:#fff;text-align:center;box-shadow:0 10px 26px rgba(185,28,28,0.28);border:2px solid #fecaca;">
+    <div style="font-size:13px;font-weight:800;letter-spacing:0.04em;opacity:0.95;margin-bottom:4px;">2027년 1월 2일 (토) 안내</div>
+    <div style="font-size:clamp(26px,7.2vw,34px);font-weight:900;line-height:1.15;letter-spacing:-0.03em;">🛑 오늘 휴무입니다</div>
+    <div style="font-size:14.5px;font-weight:600;margin-top:7px;line-height:1.45;opacity:0.96;">개인 사정으로 오늘 하루 쉬어갑니다.<br>양해 부탁드리며 다음에 맛있게 찾아뵐게요!</div>
+  </section>
+  <script>
+    (function () {
+      try {
+        var kst = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+        if (kst > '2027-01-02') {
+          var b = document.getElementById('closedTodayBanner');
+          if (b) b.style.display = 'none';
+        }
+      } catch (e) {}
+    })();
+  </script>
   <header class="hero">
     <div class="hero-img-wrap">
       <img src="truck.jpg" alt="돈키오돈까스 노란 푸드트럭">
@@ -2146,9 +2244,43 @@
                 '<p style="margin:0;color:#785a40;font-size:13.5px;">원하시는 소개글 문구를 알려 주시면 이 자리에 바로 넣어 드릴게요.</p>'
         },
         photos: {
-          title: '📸 돈가스 사진',
-          html: '<img class="info-modal-photo" src="truck.jpg" alt="돈키오돈까스 푸드트럭">' +
-                '<p style="margin:0;color:#785a40;font-size:13.5px;">채팅으로 실제 돈가스 사진을 보내 주시면 메뉴별로 예쁘게 올려 드릴게요!</p>'
+          title: '돈가스 사진',
+          html: '<p class="info-photo-sub">오늘 돈가스 반찬 어때요?</p>' +
+                '<div class="info-photo-grid">' +
+                  '<div class="info-photo-card">' +
+                    '<img src="menu-pork.jpg" alt="생선가스">' +
+                    '<div class="info-photo-cap">' +
+                      '<span class="info-photo-tag blue">사이드 메뉴</span>' +
+                      '<div class="info-photo-name">생선가스</div>' +
+                      '<div class="info-photo-desc">바삭한 튀김옷 속에 부드러운 생선살이 촉촉!</div>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="info-photo-card">' +
+                    '<img src="menu-cheese.jpg" alt="치즈돈가스">' +
+                    '<div class="info-photo-cap">' +
+                      '<span class="info-photo-tag amber">인기 메뉴</span>' +
+                      '<div class="info-photo-name">치즈돈가스</div>' +
+                      '<div class="info-photo-desc">쭈욱 늘어나는 고소한 치즈가 가득해요!</div>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="info-photo-card">' +
+                    '<img src="menu-chicken.jpg" alt="치킨 안심가스">' +
+                    '<div class="info-photo-cap">' +
+                      '<span class="info-photo-tag green">담백한 맛</span>' +
+                      '<div class="info-photo-name">치킨 안심가스</div>' +
+                      '<div class="info-photo-desc">부드럽고 담백한 안심살로 아이도 좋아요!</div>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="info-photo-card">' +
+                    '<img src="menu-sweetpotato.jpg" alt="고구마스틱">' +
+                    '<div class="info-photo-cap">' +
+                      '<span class="info-photo-tag rose">달콤 간식</span>' +
+                      '<div class="info-photo-name">고구마스틱</div>' +
+                      '<div class="info-photo-desc">달콤한 고구마가 쏙~ 바삭하게 즐겨요!</div>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<p class="info-photo-foot">모든 메뉴 미리 예약 주문 가능해요!</p>'
         },
         wish: {
           title: '💬 돈키오에 바라는 점',
