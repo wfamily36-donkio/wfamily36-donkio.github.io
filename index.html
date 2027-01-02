@@ -2632,7 +2632,6 @@
       var WISH_SUPABASE_URL = "https://mhndfneqpalzqysddwui.supabase.co";
       var WISH_ANON_KEY = "sb_publishable_xsWpcrViQymMjTGojedSBA_3puuMr8G";
       var WISH_TABLE = "tonkatsu_notes";
-      var WISH_NTFY = "donkio-8a1850dfa06b";
       var WISH_LS_KEY = "donkio_my_wishes_v1";
 
       function escWish(s) {
@@ -2778,19 +2777,6 @@
               ids.push(saved[0].id);
               try { localStorage.setItem(WISH_LS_KEY, JSON.stringify(ids.slice(-20))); } catch (e) {}
             }
-            try {
-              fetch('https://ntfy.sh', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  topic: WISH_NTFY,
-                  title: '[돈키오 바라는 점] ' + (selectedMarket || '신규'),
-                  message: (selectedEmoji ? selectedEmoji + ' · ' : '') + msg.slice(0, 120),
-                  priority: 4
-                }),
-                keepalive: true
-              }).catch(function () {});
-            } catch (e) {}
             textEl.value = '';
             statusEl.style.color = '#15803d';
             statusEl.textContent = '전달 완료! 소중한 의견 감사합니다 😊';

@@ -779,7 +779,7 @@ function showToast(msg, type = "ok") {
 
 async function load(silent = false) {
   try {
-    let res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?select=id,author,body,color,likes,status,created_at&order=created_at.desc&limit=500`, {
+    let res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?select=id,author,body,color,likes,status,created_at&color=eq.order&order=created_at.desc&limit=500`, {
       headers: sbHeaders()
     });
     if (!res.ok) {
@@ -792,7 +792,7 @@ async function load(silent = false) {
       return;
     }
     const loaded = await res.json();
-    rows = Array.isArray(loaded) ? loaded.filter(r => r && r.status !== "deleted") : [];
+    rows = Array.isArray(loaded) ? loaded.filter(r => r && r.status !== "deleted" && r.color === "order") : [];
     const now = new Date();
     const todayShort = fmtDateLabel(kstTodayKey());
     document.getElementById("lastCheck").textContent =
